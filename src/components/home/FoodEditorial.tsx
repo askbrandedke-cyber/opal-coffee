@@ -25,7 +25,7 @@ export function FoodEditorial() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Reveal><p className="eyebrow text-caramel">From the Opal kitchen</p></Reveal>
+            <Reveal><p className="eyebrow text-ember">From the Opal kitchen</p></Reveal>
             <h2 id="food-title" className="font-display text-mega mt-6 text-espresso">
               <LineReveal lines={["Come for the coffee.", <em key="s" className="text-roast">Stay for the moment.</em>]} />
             </h2>
@@ -36,7 +36,7 @@ export function FoodEditorial() {
               was photographed straight from Opal&apos;s kitchen.
             </p>
             <ul className="mt-7 flex flex-wrap gap-2" aria-label="Menu categories">
-              {categories.filter((c) => c.id !== "coffee-drinks").map((c, i) => (
+              {categories.filter((c) => !["coffee", "tea", "cold", "sides"].includes(c.id)).map((c, i) => (
                 <motion.li key={c.id} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.25 + i * 0.06 }}>
                   <Link href={`/menu#${c.id}`} className="inline-flex items-center gap-1.5 rounded-full border border-espresso/20 px-4 py-2 text-sm text-espresso transition hover:border-espresso hover:bg-espresso hover:text-ivory">
                     {c.label}<IconArrowUpRight width={14} height={14} />
@@ -73,7 +73,7 @@ export function FoodEditorial() {
           </div>
 
           <motion.div style={{ y: yFloat, rotate: rFloat }} aria-hidden="true" className="pointer-events-none absolute -top-28 right-[34%] hidden w-[19%] lg:block">
-            <Image src={floating.src} alt="" width={floating.width} height={floating.height} sizes="24vw" className="drop-shadow-[0_40px_40px_rgb(35_23_17/0.35)]" />
+            <Image src={floating.src} alt="" width={floating.width} height={floating.height} sizes="24vw" className="drop-shadow-[0_40px_40px_rgb(5_36_23/0.35)]" />
           </motion.div>
         </div>
 

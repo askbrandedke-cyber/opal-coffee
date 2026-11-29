@@ -171,7 +171,7 @@ export function DrinkShowcase() {
           </div>
         </div>
         <p className="mt-12 text-center text-[0.7rem] uppercase tracking-[0.2em] text-ivory/45 lg:text-left">
-          Drink names are descriptive · ask in store for today&apos;s line-up and prices
+          Prices from Opal&apos;s menu · see the full drinks list on the menu page
         </p>
       </div>
     </motion.section>

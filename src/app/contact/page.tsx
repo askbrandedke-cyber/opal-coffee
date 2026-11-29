@@ -33,7 +33,7 @@ export default function ContactPage() {
               </ul>
             </div>
             <div className="rounded-[2rem] bg-ivory p-8">
-              <h2 className="eyebrow flex items-center gap-2 text-caramel"><IconPin width={16} height={16} />Visit</h2>
+              <h2 className="eyebrow flex items-center gap-2 text-ember"><IconPin width={16} height={16} />Visit</h2>
               <p className="mt-4 font-display text-2xl leading-snug text-espresso">{siteConfig.location.displayAddress}</p>
               {siteConfig.location.nearbyLandmark && <p className="mt-1 text-muted">Near {siteConfig.location.nearbyLandmark}</p>}
               <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6 w-full"><IconDirections width={18} height={18} /><span>Get Directions</span><IconArrowUpRight width={14} height={14} /></a>

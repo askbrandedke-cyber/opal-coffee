@@ -7,9 +7,10 @@
  *  is ever invented to fill the gap.
  *
  *  ✅ Confirmed (from supplied brief / Opal's own branded photography):
- *     name, slogan "The Perfect Cup.", address, landmark, plus code, brand colours
+ *     name, slogan "The Perfect Cup.", address, landmark, plus code, brand colours,
+ *     phone 0712 644 444, menu & prices (Opal's printed menu)
  *  ❓ To confirm with the owner before launch:
- *     phone, WhatsApp, email, Instagram/socials, opening hours, prices
+ *     WhatsApp, email, Instagram/socials, opening hours
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -69,7 +70,7 @@ export const siteConfig: SiteConfig = {
     lat: -1.3494875,
     lng: 36.6607031,
   },
-  phone: null,
+  phone: "+254 712 644 444", // printed on Opal's menu as 0712 644 444
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || null,
   email: null,
   instagramUrl: null,

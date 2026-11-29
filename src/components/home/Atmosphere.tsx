@@ -26,7 +26,7 @@ export function Atmosphere() {
     <section aria-labelledby="atmos-title" className="relative overflow-hidden bg-cream py-24 sm:py-32">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <Reveal><p className="eyebrow text-caramel">The Opal table</p></Reveal>
+          <Reveal><p className="eyebrow text-ember">The Opal table</p></Reveal>
           <h2 id="atmos-title" className="font-display text-mega mt-5 text-espresso"><LineReveal lines={["A place to", <em key="t">make time.</em>]} /></h2>
           <Reveal delay={0.1}><p className="text-lede mt-6 max-w-md text-muted">For quick stops, unhurried conversations, and everything in between.</p></Reveal>
         </div>
@@ -59,7 +59,7 @@ export function Atmosphere() {
         ))}
         {showPlaceholders && (
           <div className="flex aspect-[3/4] w-[68vw] shrink-0 snap-start flex-col items-center justify-center rounded-[1.75rem] border-2 border-dashed border-caramel/50 p-8 text-center text-muted sm:w-[22rem]">
-            <p className="eyebrow text-caramel">Placeholder</p>
+            <p className="eyebrow text-ember">Placeholder</p>
             <p className="mt-3 font-display text-2xl text-espresso">Interior & exterior photography goes here</p>
             <p className="mt-2 text-sm">Only real photos of Opal&apos;s space — see README.</p>
           </div>

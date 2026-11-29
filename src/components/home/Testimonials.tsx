@@ -19,11 +19,11 @@ export function Testimonials() {
   return (
     <section aria-labelledby="reviews-title" className="bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-        {preview && <p className="eyebrow mb-6 inline-block rounded-full border border-dashed border-caramel px-4 py-2 text-caramel">Design preview · hidden in production</p>}
+        {preview && <p className="eyebrow mb-6 inline-block rounded-full border border-dashed border-ember px-4 py-2 text-ember">Design preview · hidden in production</p>}
         <Reveal><h2 id="reviews-title" className="font-display text-mega text-espresso">Words from <em>our guests.</em></h2></Reveal>
         <ul className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
           {items.map((r, i) => (
-            <li key={i} className="w-[85vw] max-w-md shrink-0 snap-start rounded-[1.75rem] bg-ivory p-8 shadow-[0_30px_60px_-35px_rgb(35_23_17/0.4)]">
+            <li key={i} className="w-[85vw] max-w-md shrink-0 snap-start rounded-[1.75rem] bg-ivory p-8 shadow-[0_30px_60px_-35px_rgb(5_36_23/0.4)]">
               <blockquote>
                 <p className="font-display text-2xl leading-snug text-espresso">“{r.quote}”</p>
                 <footer className="mt-6 text-sm text-muted">

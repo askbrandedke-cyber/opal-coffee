@@ -48,16 +48,16 @@ export default function VisitPage() {
         <div className="mx-auto grid max-w-[1440px] gap-6 px-5 sm:px-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7"><MapFacade className="aspect-[4/3] w-full lg:h-full lg:min-h-[34rem] lg:aspect-auto" /></Reveal>
           <div className="grid gap-6 lg:col-span-5">
-            <Reveal className="rounded-[2rem] bg-ivory p-8 shadow-[0_24px_50px_-36px_rgb(35_23_17/0.5)]">
-              <h2 className="eyebrow flex items-center gap-2 text-caramel"><IconPin width={16} height={16} />Address</h2>
+            <Reveal className="rounded-[2rem] bg-ivory p-8 shadow-[0_24px_50px_-36px_rgb(5_36_23/0.5)]">
+              <h2 className="eyebrow flex items-center gap-2 text-ember"><IconPin width={16} height={16} />Address</h2>
               <address className="mt-4 font-display text-3xl not-italic leading-tight text-espresso">{l.streetAddress}<br />{l.locality}, {l.country}</address>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <CopyPlusCode code={l.plusCode} />
                 <a href={plusCodeUrl} target="_blank" rel="noopener noreferrer" className="nav-link text-sm text-muted">What&apos;s a plus code?</a>
               </div>
             </Reveal>
-            <Reveal delay={0.08} className="rounded-[2rem] bg-ivory p-8 shadow-[0_24px_50px_-36px_rgb(35_23_17/0.5)]">
-              <h2 className="eyebrow flex items-center gap-2 text-caramel"><IconClock width={16} height={16} />Hours</h2>
+            <Reveal delay={0.08} className="rounded-[2rem] bg-ivory p-8 shadow-[0_24px_50px_-36px_rgb(5_36_23/0.5)]">
+              <h2 className="eyebrow flex items-center gap-2 text-ember"><IconClock width={16} height={16} />Hours</h2>
               {siteConfig.hours ? (
                 <ul className="mt-4 space-y-2 text-espresso">{siteConfig.hours.map((h) => <li key={h.days} className="flex justify-between"><span>{h.days}</span><span>{h.open} – {h.close}</span></li>)}</ul>
               ) : (

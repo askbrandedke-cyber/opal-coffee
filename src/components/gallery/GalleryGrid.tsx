@@ -35,7 +35,7 @@ export function GalleryGrid() {
 
       {cat === "Our Space" && showPlaceholders && items.length === 0 && (
         <div className="rounded-[2rem] border-2 border-dashed border-caramel/50 p-12 text-center text-muted">
-          <p className="eyebrow text-caramel">Placeholder · preview only</p>
+          <p className="eyebrow text-ember">Placeholder · preview only</p>
           <p className="mt-3 font-display text-3xl text-espresso">Interior, exterior and team photos will live here.</p>
         </div>
       )}

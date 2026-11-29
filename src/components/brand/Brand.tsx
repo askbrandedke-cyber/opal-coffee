@@ -11,9 +11,9 @@ export function OpalMark({ glow = true, className, ...rest }: SVGProps<SVGSVGEle
     <svg viewBox="0 0 120 100" fill="none" aria-hidden="true" className={className} {...rest}>
       <defs>
         <linearGradient id="opal-arc" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#d9b48a" />
-          <stop offset="0.5" stopColor="#c4b5cc" />
-          <stop offset="1" stopColor="#879b8d" />
+          <stop offset="0" stopColor="#ffbf6e" />
+          <stop offset="0.5" stopColor="#f7941d" />
+          <stop offset="1" stopColor="#2f9d5d" />
         </linearGradient>
       </defs>
       <circle cx="50" cy="50" r="44" stroke="currentColor" strokeWidth="3.5" />
@@ -21,7 +21,7 @@ export function OpalMark({ glow = true, className, ...rest }: SVGProps<SVGSVGEle
       <path d="M94 44h14a6 6 0 0 1 0 12H94" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
       {/* bean */}
       <ellipse cx="50" cy="50" rx="13" ry="18" transform="rotate(28 50 50)" fill="currentColor" />
-      <path d="M44 36c8 5 2 14 9 20 4 3 3 8 1 10" stroke="var(--mark-bg, #17120f)" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M44 36c8 5 2 14 9 20 4 3 3 8 1 10" stroke="var(--mark-bg, #052417)" strokeWidth="2.6" strokeLinecap="round" />
       {glow && <path d="M14 34A40 40 0 0 1 58 7" stroke="url(#opal-arc)" strokeWidth="3.5" strokeLinecap="round" />}
     </svg>
   );
@@ -33,7 +33,7 @@ export function Wordmark({ className, tone = "light", showMark = true }: { class
       {showMark && (
         <OpalMark
           className="h-7 w-auto"
-          style={{ ["--mark-bg" as string]: tone === "light" ? "#17120f" : "#f5f0e8" }}
+          style={{ ["--mark-bg" as string]: tone === "light" ? "#052417" : "#f7f3ea" }}
         />
       )}
       <span className="flex flex-col leading-none">
@@ -73,9 +73,9 @@ export function OpalStroke({ className }: { className?: string }) {
     <svg viewBox="0 0 300 40" fill="none" aria-hidden="true" className={className}>
       <defs>
         <linearGradient id="stroke-g" x1="0" x2="1">
-          <stop offset="0" stopColor="#b98655" />
-          <stop offset="0.55" stopColor="#c4b5cc" />
-          <stop offset="1" stopColor="#879b8d" />
+          <stop offset="0" stopColor="#f7941d" />
+          <stop offset="0.55" stopColor="#f7941d" />
+          <stop offset="1" stopColor="#2f9d5d" />
         </linearGradient>
       </defs>
       <path d="M4 28C60 6 110 36 160 18s96-10 136 4" stroke="url(#stroke-g)" strokeWidth="2" strokeLinecap="round" pathLength={1} />

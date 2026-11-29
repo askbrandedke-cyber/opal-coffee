@@ -18,9 +18,9 @@ export function Intro() {
           <svg viewBox="0 0 240 240" className="absolute left-1/2 top-1/2 h-[min(70vw,340px)] w-[min(70vw,340px)] -translate-x-1/2 -translate-y-1/2">
             <defs>
               <linearGradient id="intro-g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#b98655" />
-                <stop offset="0.5" stopColor="#c4b5cc" />
-                <stop offset="1" stopColor="#879b8d" />
+                <stop offset="0" stopColor="#f7941d" />
+                <stop offset="0.5" stopColor="#f7941d" />
+                <stop offset="1" stopColor="#2f9d5d" />
               </linearGradient>
             </defs>
             <circle className="intro-ring" cx="120" cy="120" r="95" fill="none" stroke="url(#intro-g)" strokeWidth="1.2" />

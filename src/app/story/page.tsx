@@ -62,7 +62,7 @@ export default function StoryPage() {
                 </MaskReveal>
               </div>
               <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
-                <Reveal><p className="eyebrow text-caramel">{c.n} — {c.eyebrow}</p></Reveal>
+                <Reveal><p className="eyebrow text-ember">{c.n} — {c.eyebrow}</p></Reveal>
                 <h2 className="font-display text-title mt-5 text-espresso"><LineReveal lines={c.title} /></h2>
                 <DrawOnView className="mt-5 w-48"><OpalStroke /></DrawOnView>
                 <Reveal delay={0.1}><p className="text-lede mt-6 text-muted">{c.body}</p></Reveal>
@@ -98,7 +98,7 @@ export default function StoryPage() {
       {showPlaceholders && (
         <section className="bg-vanilla py-16">
           <div className="mx-auto max-w-3xl rounded-[2rem] border-2 border-dashed border-caramel/60 p-10 text-center">
-            <p className="eyebrow text-caramel">Content gap · preview only</p>
+            <p className="eyebrow text-ember">Content gap · preview only</p>
             <p className="mt-4 font-display text-3xl text-espresso">Founder & team story, opening year, and photos of the space</p>
             <p className="mt-3 text-muted">Supply these and add them to this page — nothing has been invented in their place.</p>
           </div>

@@ -39,9 +39,9 @@ All business content lives in `src/content/`. Anything set to `null` is **unconf
 
 | What | File | Notes |
 |---|---|---|
-| Phone, email, Instagram/Facebook/TikTok, opening hours, Google reviews link | `src/content/site.ts` | Replace `null` with the real value. Hours example: `[{ days: "Mon–Fri", open: "7:00", close: "21:00" }]` |
-| WhatsApp number | `.env.local` → `NEXT_PUBLIC_WHATSAPP_NUMBER` | Turns on the menu's WhatsApp request builder |
-| Menu items, names, prices (KES) | `src/content/menu.ts` | Set `price: 450` to show a price; set `nameConfirmed: true` once the name is official |
+| Phone (set: 0712 644 444), email, Instagram/Facebook/TikTok, opening hours, Google reviews link | `src/content/site.ts` | Replace `null` with the real value. Hours example: `[{ days: "Mon–Fri", open: "7:00", close: "21:00" }]` |
+| WhatsApp number | `.env.local` → `NEXT_PUBLIC_WHATSAPP_NUMBER` | Adds "Send on WhatsApp" to the menu's order list (calling and copying work without it) |
+| Menu: 12 chapters, every item and price (KES) | `src/content/menu.ts` | Transcribed from Opal's printed menu. Edit a number to change a price; copy a line to add a dish. Sizes use `v("Name", [["Single", 250], ["Double", 300]])` |
 | Home "Signature pours" slider | `src/content/showcase.ts` | |
 | Gallery photos & captions | `src/content/gallery.ts` | |
 | Guest reviews | `src/content/reviews.ts` | Only real, attributable reviews you have permission to publish. Section stays hidden while empty |

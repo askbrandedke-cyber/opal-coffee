@@ -12,7 +12,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1440px] px-5 pb-6 pt-20 sm:px-8 lg:pt-28">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <OpalMark className="h-14 w-auto text-caramel-soft" style={{ ["--mark-bg" as string]: "#17120f" }} />
+            <OpalMark className="h-14 w-auto text-caramel-soft" style={{ ["--mark-bg" as string]: "#052417" }} />
             <p className="mt-8 max-w-sm font-display text-3xl leading-tight text-ivory/90">
               The hidden gem of Ngong Road. <span className="italic text-caramel-soft">{siteConfig.slogan}</span>
             </p>

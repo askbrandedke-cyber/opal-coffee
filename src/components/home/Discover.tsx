@@ -14,7 +14,7 @@ export function Discover() {
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-roast/10" />
       <div className="mx-auto grid max-w-[1440px] gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5 lg:pt-10">
-          <Reveal><p className="eyebrow text-caramel">Discover Opal</p></Reveal>
+          <Reveal><p className="eyebrow text-ember">Discover Opal</p></Reveal>
           <h2 id="discover-title" className="font-display text-title mt-6 text-espresso">
             <LineReveal lines={["Some places are", <em key="w" className="text-roast">worth discovering.</em>]} />
           </h2>
@@ -44,7 +44,7 @@ export function Discover() {
             </MaskReveal>
           </div>
 
-          <Reveal delay={0.6} className="absolute -left-4 top-[58%] hidden rotate-[-4deg] rounded-2xl bg-ivory px-5 py-4 shadow-[0_25px_50px_-20px_rgb(35_23_17/0.35)] sm:block lg:-left-14">
+          <Reveal delay={0.6} className="absolute -left-4 top-[58%] hidden rotate-[-4deg] rounded-2xl bg-ivory px-5 py-4 shadow-[0_25px_50px_-20px_rgb(5_36_23/0.35)] sm:block lg:-left-14">
             <p className="font-display text-2xl italic text-roast">“the perfect cup.”</p>
             <p className="eyebrow mt-1 text-[0.58rem] text-muted">— printed on every Opal plate</p>
           </Reveal>

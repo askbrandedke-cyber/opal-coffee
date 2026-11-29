@@ -18,11 +18,11 @@ export default async function Image() {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "radial-gradient(circle at 75% 50%, #493022 0%, #17120f 62%)", color: "#faf8f4", fontFamily: "Cormorant" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "radial-gradient(circle at 75% 50%, #0b5a31 0%, #052417 62%)", color: "#faf8f4", fontFamily: "Cormorant" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 0 0 72px", width: 700 }}>
-          <div style={{ fontSize: 18, letterSpacing: 6, whiteSpace: "nowrap", color: "#d9b48a", fontFamily: "Cormorant" }}>NGONG ROAD · ASTROL PETROL STATION</div>
+          <div style={{ fontSize: 18, letterSpacing: 6, whiteSpace: "nowrap", color: "#ffbf6e", fontFamily: "Cormorant" }}>NGONG ROAD · ASTROL PETROL STATION</div>
           <div style={{ fontSize: 92, lineHeight: 1, marginTop: 24, whiteSpace: "nowrap" }}>A Hidden Gem.</div>
-          <div style={{ fontSize: 92, lineHeight: 1, fontStyle: "italic", color: "#d9b48a", whiteSpace: "nowrap" }}>A Perfect Pause.</div>
+          <div style={{ fontSize: 92, lineHeight: 1, fontStyle: "italic", color: "#ffbf6e", whiteSpace: "nowrap" }}>A Perfect Pause.</div>
           <div style={{ display: "flex", alignItems: "center", marginTop: 36, fontSize: 30, whiteSpace: "nowrap" }}>
             <span style={{ letterSpacing: 8 }}>OPAL COFFEE</span>
             <span style={{ width: 60, height: 1, background: "#b98655", margin: "0 20px" }} />

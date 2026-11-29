@@ -15,7 +15,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="grain relative isolate overflow-hidden bg-obsidian text-ivory">
       {/* lighting */}
       <div aria-hidden="true" className="opal-glow -right-40 top-[8%] h-[42rem] w-[42rem] [--glow:0.40]" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_45%,rgb(73_48_34/0.85),transparent_60%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_45%,rgb(11_90_49/0.85),transparent_60%)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-obsidian" />
 
       <div className="mx-auto grid min-h-[100svh] max-w-[1440px] grid-cols-1 items-center gap-6 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-12 lg:gap-4 lg:pb-10 lg:pt-32">
