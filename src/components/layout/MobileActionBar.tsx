@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { IconDirections, IconMenu } from "@/components/brand/Icons";
-import { directionsUrl } from "@/content/site";
+import { IconDirections, IconMenu, IconPhone } from "@/components/brand/Icons";
+import { directionsUrl, telUrl } from "@/content/site";
 
 /** Compact sticky actions on phones — appears after the hero, hides near the footer. */
 export function MobileActionBar() {
@@ -24,6 +24,7 @@ export function MobileActionBar() {
   }, [pathname]);
 
   if (pathname.startsWith("/contact")) return null;
+  const tel = telUrl();
 
   return (
     <AnimatePresence>
@@ -41,6 +42,11 @@ export function MobileActionBar() {
               <Link href="/menu" className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ivory">
                 <IconMenu width={18} height={18} /> Menu
               </Link>
+            )}
+            {tel && (
+              <a href={tel} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ivory">
+                <IconPhone width={18} height={18} /> Call
+              </a>
             )}
             <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-caramel text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-obsidian">
               <IconDirections width={18} height={18} /> Directions
