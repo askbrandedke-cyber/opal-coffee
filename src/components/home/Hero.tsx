@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { CoffeeOrbit } from "@/components/brand/Brand";
-import { IconDirections } from "@/components/brand/Icons";
+import { IconCalendar, IconWhatsApp } from "@/components/brand/Icons";
 import { ButtonLink } from "@/components/ui/Button";
 import { cutout } from "@/content/media";
-import { directionsUrl } from "@/content/site";
+import { waOrder } from "@/lib/wa";
 import { DepthLayer, DepthScene } from "./Depth";
 
 const latte = cutout("latte", "A café latte with heart latte art in a tall glass on an Opal Coffee saucer");
@@ -11,6 +11,7 @@ const croissant = cutout("croissant", "Golden croissant on an Opal Coffee plate"
 const cake = cutout("black-forest-cake", "Black Forest cake with cherries");
 
 export function Hero() {
+  const wa = waOrder();
   return (
     <section aria-labelledby="hero-title" className="grain relative isolate overflow-hidden bg-obsidian text-ivory">
       {/* lighting */}
@@ -23,24 +24,27 @@ export function Hero() {
         <div className="relative z-10 lg:col-span-7">
           <p className="fade-up eyebrow flex items-center gap-3 text-caramel-soft" style={{ ["--d" as string]: "0ms" }}>
             <span className="h-px w-8 bg-caramel" aria-hidden="true" />
-            Ngong Road • Astrol Petrol Station
+            Opal Coffee · Ngong Town
           </p>
-          <h1 id="hero-title" className="font-display text-hero mt-6 font-medium">
-            <span className="mask-line"><span style={{ ["--d" as string]: "80ms" }}>A Hidden Gem.</span></span>
-            <span className="mask-line"><span className="opal-text italic" style={{ ["--d" as string]: "200ms" }}>A Perfect Pause.</span></span>
+          <h1 id="hero-title" className="font-display mt-6 font-medium text-[clamp(2.9rem,7vw,6.6rem)] leading-[0.94]">
+            <span className="sr-only">Opal Coffee: </span>
+            <span className="mask-line"><span style={{ ["--d" as string]: "80ms" }}>Great Taste.</span></span>
+            <span className="mask-line"><span style={{ ["--d" as string]: "180ms" }}>Great Moments.</span></span>
+            <span className="mask-line"><span className="opal-text italic" style={{ ["--d" as string]: "280ms" }}>Great Offers!</span></span>
           </h1>
-          <p className="fade-up text-lede mt-7 max-w-md text-ivory/70" style={{ ["--d" as string]: "450ms" }}>
-            Discover your next coffee moment at Opal — a welcoming café tucked along Ngong Road.
+          <p className="fade-up text-lede mt-7 max-w-xl text-ivory/75" style={{ ["--d" as string]: "450ms" }}>
+            Fresh coffee, delicious meals and exceptional hospitality. Whether you&apos;re stopping by for breakfast, enjoying lunch with friends or planning a special celebration, there&apos;s always something waiting for you at Opal Coffee.
           </p>
-          <div className="fade-up mt-9 flex flex-col gap-3 sm:flex-row" style={{ ["--d" as string]: "580ms" }}>
+          <div className="fade-up mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ ["--d" as string]: "580ms" }}>
             <ButtonLink href="/menu" arrow>Explore Our Menu</ButtonLink>
-            <ButtonLink href={directionsUrl} variant="ghost-light" icon={<IconDirections width={18} height={18} />}>Find Us</ButtonLink>
+            {wa && <ButtonLink href={wa} external variant="ghost-light" icon={<IconWhatsApp width={18} height={18} />}>Order on WhatsApp</ButtonLink>}
+            <ButtonLink href="/events" variant="ghost-light" icon={<IconCalendar width={18} height={18} />}>Book an Event</ButtonLink>
           </div>
-          <p className="fade-up mt-12 hidden items-center gap-4 text-sm text-ivory/45 lg:flex" style={{ ["--d" as string]: "800ms" }}>
-            <span className="font-display text-2xl italic text-ivory/70">The Perfect Cup.</span>
-            <span className="h-px w-10 bg-ivory/25" aria-hidden="true" />
-            Coffee · Breakfast · Kenyan classics · Cakes
-          </p>
+          <ul className="fade-up mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ivory/55" style={{ ["--d" as string]: "800ms" }} aria-label="What Opal offers">
+            {["Quality coffee", "Freshly prepared meals", "Comfortable dining", "Events & celebrations"].map((t) => (
+              <li key={t} className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-caramel" aria-hidden="true" />{t}</li>
+            ))}
+          </ul>
         </div>
 
         {/* Floating product composition */}
@@ -64,7 +68,7 @@ export function Hero() {
               />
             </DepthLayer>
             <p className="eyebrow absolute bottom-[8%] right-[2%] rounded-full border border-ivory/15 bg-obsidian/60 px-4 py-2 text-[0.6rem] text-ivory/70 backdrop-blur">
-              Café latte · Served at Opal
+              Caffe latte · KES 300
             </p>
           </div>
         </DepthScene>

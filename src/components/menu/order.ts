@@ -46,12 +46,12 @@ export function useOrder() {
 
 /** Plain-text order. Always a request; Opal confirms it. */
 export function orderText({ lines, total, name, how, note }: { lines: OrderLine[]; total: number; name?: string; how?: string; note?: string }) {
-  const out = [`Hello ${siteConfig.name}! I'd like to order:`, ""];
-  for (const l of lines) out.push(`• ${l.qty} × ${l.name}${l.variant ? ` (${l.variant})` : ""}: ${formatPrice(l.price * l.qty)}`);
+  const out = [`Hello ${siteConfig.name}, I would like to place an order.`, ""];
+  for (const l of lines) out.push(`• Item: ${l.name}${l.variant ? ` (${l.variant})` : ""} | Quantity: ${l.qty} | Price: ${formatPrice(l.price * l.qty)}`);
   out.push("", `Total from the website menu: ${formatPrice(total)}`);
   if (how) out.push(`How: ${how}`);
   if (note?.trim()) out.push(`Note: ${note.trim()}`);
   if (name?.trim()) out.push(`Name: ${name.trim()}`);
-  out.push("", "Please confirm availability. Thank you!");
+  out.push("", "Please confirm availability and delivery or collection options.");
   return out.join("\n");
 }

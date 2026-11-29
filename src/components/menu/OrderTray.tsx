@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { useIsClient } from "@/lib/useIsClient";
 import { IconClose, IconCopy, IconMinus, IconPhone, IconPlus, IconWhatsApp } from "@/components/brand/Icons";
 import { formatPrice } from "@/content/menu";
-import { siteConfig, telUrl, whatsappUrl } from "@/content/site";
+import { phoneLocal, telUrl, whatsappUrl } from "@/content/site";
 import { orderText, type OrderLine } from "./order";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -110,7 +110,7 @@ export function OrderTray({ open, onClose, lines, total, change, clear }: Props)
                   <fieldset>
                     <legend className="eyebrow mb-2 text-[0.6rem] text-muted">How</legend>
                     <div className="flex gap-2">
-                      {["Pick up", "Eat in"].map((t) => (
+                      {["Pick up", "Eat in", "Delivery"].map((t) => (
                         <button key={t} type="button" aria-pressed={how === t} onClick={() => setHow(t)} className={`rounded-full px-4 py-2 text-sm transition ${how === t ? "bg-espresso text-ivory" : "border border-espresso/20 hover:border-espresso/50"}`}>{t}</button>
                       ))}
                     </div>
@@ -131,19 +131,19 @@ export function OrderTray({ open, onClose, lines, total, change, clear }: Props)
                 {wa && (
                   <a href={lines.length ? wa : undefined} aria-disabled={!lines.length} target="_blank" rel="noopener noreferrer"
                     className={`btn w-full ${lines.length ? "btn-dark" : "pointer-events-none bg-espresso/15 text-espresso/45"}`}>
-                    <IconWhatsApp width={18} height={18} /><span>Send on WhatsApp</span>
+                    <IconWhatsApp width={18} height={18} /><span>Order on WhatsApp</span>
                   </a>
                 )}
                 {tel && (
                   <a href={tel} className={`btn w-full ${wa ? "btn-ghost-dark" : "btn-dark"}`}>
-                    <IconPhone width={18} height={18} /><span>Call to order · {siteConfig.phone?.replace("+254 ", "0")}</span>
+                    <IconPhone width={18} height={18} /><span>Call to order · {phoneLocal}</span>
                   </a>
                 )}
                 <button type="button" onClick={copy} disabled={!lines.length} className="inline-flex items-center justify-center gap-2 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-espresso/70 underline-offset-4 hover:underline disabled:opacity-40">
                   <IconCopy width={15} height={15} />{copied ? "Copied. Paste it in a message" : "Copy my order"}
                 </button>
               </div>
-              <p className="mt-2 text-center text-xs text-muted">Your list stays on this device. It becomes an order once Opal confirms it.</p>
+              <p className="mt-2 text-center text-xs text-muted">Your list stays on this device. It becomes an order only once the Opal team confirms it.</p>
               {lines.length > 0 && <button type="button" onClick={clear} className="mx-auto mt-2 block text-xs uppercase tracking-[0.14em] text-muted underline-offset-4 hover:underline">Clear list</button>}
             </div>
           </motion.aside>

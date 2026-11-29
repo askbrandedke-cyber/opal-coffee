@@ -3,7 +3,9 @@
 A cinematic, mobile-first website for **Opal Coffee, Astrol Petrol Station, Ngong Road, Ngong, Kenya**.
 Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 and Motion.
 
-Pages: **Home · Menu · Our Story · Gallery · Visit · Contact**, plus sitemap, robots, social preview image and structured data.
+Pages: **Home · Menu · Events & Catering · Our Story · Gallery · Visit · Contact**, plus sitemap, robots, social preview image and structured data.
+
+**Management guides:** `docs/MANAGEMENT-CHECKLIST.md` (information still needed), `docs/MENU-PRICE-CHECKLIST.md` (sign-off for every menu item and price, regenerate with `npm run checklist`), `docs/PHOTOS.md` (adding photographs).
 
 ---
 
@@ -39,12 +41,16 @@ All business content lives in `src/content/`. Anything set to `null` is **unconf
 
 | What | File | Notes |
 |---|---|---|
-| Phone (set: 0712 644 444), email, Instagram/Facebook/TikTok, opening hours, Google reviews link | `src/content/site.ts` | Replace `null` with the real value. Hours example: `[{ days: "Mon–Fri", open: "7:00", close: "21:00" }]` |
-| WhatsApp number | `.env.local` → `NEXT_PUBLIC_WHATSAPP_NUMBER` | Adds "Send on WhatsApp" to the menu's order list (calling and copying work without it) |
+| Address, phone & WhatsApp (0712 644 444), email, socials | `src/content/site.ts` | Replace `null` with the real value |
+| Opening hours & holiday hours | `src/content/site.ts` → `hours`, `holidayHours` | Per day: `{ open: "07:00", close: "21:00" }`, `"closed"`, or `null` (= to be confirmed). Every page reads this one setting |
+| Special offers | `src/content/offers.ts` | Each offer has start/end dates and disappears by itself after its end date |
+| Events & catering cards | `src/content/events.ts` | Swap in real event photos when available |
+| Signature dishes | `src/content/menu.ts` → `signatureIds` | Management-selected only |
+| Glovo / Bolt Food / Google review links | Vercel env vars (see `.env.example`) | Buttons stay hidden until set |
 | Menu: 12 chapters, every item and price (KES) | `src/content/menu.ts` | Transcribed from Opal's printed menu. Edit a number to change a price; copy a line to add a dish. Sizes use `v("Name", [["Single", 250], ["Double", 300]])` |
 | Home "Signature pours" slider | `src/content/showcase.ts` | |
 | Gallery photos & captions | `src/content/gallery.ts` | |
-| Guest reviews | `src/content/reviews.ts` | Only real, attributable reviews you have permission to publish. Section stays hidden while empty |
+| Guest reviews | `src/content/reviews.ts` | Only real, attributable reviews you have permission to publish. While empty, the section invites feedback instead |
 | Story page copy | `src/app/story/page.tsx` | `CHAPTERS` array at the top |
 
 ### Adding photos
@@ -71,16 +77,18 @@ The original supplied photos were processed by a small script (backdrop removal 
 
 | Service | Needed for | Variables |
 |---|---|---|
-| Resend (email) | Contact form delivery | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (sender on a domain verified in Resend) |
-| WhatsApp | Menu request builder, WhatsApp links | `NEXT_PUBLIC_WHATSAPP_NUMBER` |
+| Resend (email) | Contact form and event/catering enquiries | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (sender on a domain verified in Resend) |
+| WhatsApp | Ordering & enquiries everywhere (defaults to 254712644444) | `NEXT_PUBLIC_WHATSAPP_NUMBER` (optional override) |
+| Glovo / Bolt Food | Delivery buttons | `NEXT_PUBLIC_GLOVO_URL`, `NEXT_PUBLIC_BOLT_FOOD_URL` |
+| Google reviews | "Leave a Google review" button | `NEXT_PUBLIC_GOOGLE_REVIEW_URL` |
 | Google Maps Embed API *(optional)* | Branded embed | `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY` |
 
-Without email credentials, the contact form validates input and then tells visitors honestly that online messages aren't switched on yet. It never pretends a message was sent.
+Without email credentials, the contact and enquiry forms validate input, then tell visitors honestly that email isn't switched on and offer WhatsApp with their details prefilled. They never pretend a message was sent.
 Spam protection: hidden honeypot field, minimum fill time, per-IP rate limit.
 
 ## Location accuracy
 
-Directions use the exact coordinates decoded from plus code **6GCRMM26+674** (−1.3494875, 36.6607031), not a name search. That way visitors can't be sent to the Astrol station on Lenana Road.
+Address: **Opal Coffee Limited, Astrol Petrol Station, First Floor, Ngong Town, Kajiado County, Kenya**. Directions use the exact coordinates decoded from plus code **6GCRMM26+674** (−1.3494875, 36.6607031), not a name search, so visitors can't be sent to a different Astrol station.
 
 ## Accessibility & performance notes
 

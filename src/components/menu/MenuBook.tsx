@@ -4,8 +4,9 @@ import Image from "next/image";
 import {
   AnimatePresence, LayoutGroup, motion, useMotionValue, useReducedMotion, useScroll, useSpring,
 } from "motion/react";
-import { Fragment, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
-import { IconBag, IconCheck, IconClose, IconPlus, IconSearch } from "@/components/brand/Icons";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import { IconCheck, IconClose, IconPlus, IconSearch, IconWhatsApp } from "@/components/brand/Icons";
+import { waItem } from "@/lib/wa";
 import {
   formatPrice, legacyIds, maxPrice, menuById, sections as ALL, type MenuItem, type MenuSection, type SectionId, type Tag,
 } from "@/content/menu";
@@ -159,7 +160,7 @@ export function MenuBook() {
       {/* ── Finder ─────────────────────────────────────────────────── */}
       <div className="border-b border-espresso/10 bg-cream/92 backdrop-blur-xl lg:sticky lg:top-[68px] lg:z-30">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-4 sm:px-8 lg:flex-row lg:items-center lg:gap-6">
-          <label className="relative lg:w-72 lg:shrink-0">
+          <label className="relative lg:w-60 lg:shrink-0 xl:w-72">
             <span className="sr-only">Search the menu</span>
             <IconSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-espresso/50" width={18} height={18} />
             <input
@@ -171,7 +172,7 @@ export function MenuBook() {
               className="h-12 w-full rounded-full border border-espresso/15 bg-ivory pl-11 pr-4 text-[0.95rem] text-espresso placeholder:text-espresso/40 focus:border-brand-green focus:outline-none"
             />
           </label>
-          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="group" aria-label="Filter dishes">
+          <div className="no-scrollbar -mx-5 flex min-w-0 gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0 lg:flex-1" role="group" aria-label="Filter dishes">
             {TAGS.map(({ id, label, Icon, cls }) => {
               const on = tags.includes(id);
               return (
@@ -182,7 +183,7 @@ export function MenuBook() {
               );
             })}
           </div>
-          <label className="flex items-center gap-3 lg:ml-auto lg:w-80 lg:shrink-0">
+          <label className="flex items-center gap-3 lg:ml-auto lg:w-64 lg:shrink-0 xl:w-80">
             <span className="eyebrow shrink-0 text-[0.6rem] text-muted">Spend up to</span>
             <input
               type="range"
@@ -407,7 +408,7 @@ function Chapter({ section: s, index, size, onSize, query, register, onOpen, onA
       {highlights.length > 1 && !query && (
         <div className="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" role="list" aria-label={`${s.label} photos`}>
           {highlights.map((it) => (
-            <div role="listitem" key={it.id} className="w-52 shrink-0 snap-start sm:w-64">
+            <div role="listitem" key={it.id} className="w-64 shrink-0 snap-start sm:w-72">
               <PlateCard item={it} tone={TONE[s.tone]} size={size} onOpen={() => onOpen(it, size)} onAdd={() => onAdd(it, size)} />
             </div>
           ))}
@@ -437,6 +438,7 @@ function Chapter({ section: s, index, size, onSize, query, register, onOpen, onA
 function PlateCard({ item, tone, size, onOpen, onAdd }: { item: MenuItem; tone: string; size?: string; onOpen: () => void; onAdd: () => void }) {
   const p = item.photo!;
   const price = item.variants?.find((v) => v.label === size)?.price ?? item.price;
+  const wa = waItem(item, size);
   return (
     <article className="group overflow-hidden rounded-[1.4rem] bg-ivory shadow-[0_20px_40px_-30px_rgb(5_36_23/0.5)]">
       <button type="button" onClick={onOpen} className="relative block aspect-[3/2] w-full overflow-hidden" style={{ backgroundColor: tone }} aria-label={`See ${item.name}`} data-cursor="View">
@@ -447,6 +449,11 @@ function PlateCard({ item, tone, size, onOpen, onAdd }: { item: MenuItem; tone: 
           <p className="truncate font-medium text-espresso">{item.name}</p>
           <p className="text-sm text-ember"><RollingPrice value={price} /></p>
         </div>
+        {wa && (
+          <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={`Order ${item.name} on WhatsApp`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-espresso/15 text-brand-green transition hover:bg-brand-green hover:text-ivory">
+            <IconWhatsApp width={17} height={17} />
+          </a>
+        )}
         <AddButton label={item.name} onAdd={onAdd} />
       </div>
     </article>
@@ -477,20 +484,20 @@ function Row({ item, size, query, onOpen, onAdd, onMove, onLeave }: {
               {sized ? (
                 <RollingPrice value={item.variants!.find((v) => v.label === size)!.price} bare />
               ) : item.variants ? (
-                <span className="inline-flex gap-2">
-                  {item.variants.map((v, i) => (
-                    <Fragment key={v.label}>
-                      {i > 0 && <span className="text-espresso/30">/</span>}
-                      <span><span className="mr-1 text-[0.65rem] font-medium uppercase tracking-wide text-muted">{v.label}</span>{v.price.toLocaleString("en-KE")}</span>
-                    </Fragment>
-                  ))}
-                </span>
+                <span><span className="mr-1 text-[0.65rem] font-medium uppercase tracking-wide text-muted">from</span>{item.price.toLocaleString("en-KE")}</span>
               ) : (
                 item.price.toLocaleString("en-KE")
               )}
             </span>
           </span>
           {item.description && <span className="mt-0.5 block pr-2 text-sm leading-snug text-muted"><Highlight text={item.description} q={query} /></span>}
+          {item.variants && !sized && (
+            <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-espresso/80" aria-hidden="true">
+              {item.variants.map((v) => (
+                <span key={v.label} className="tabular-nums"><span className="text-muted">{v.label}</span> {v.price.toLocaleString("en-KE")}</span>
+              ))}
+            </span>
+          )}
           <span className="sr-only">. {item.variants ? item.variants.map((v) => `${v.label} ${formatPrice(v.price)}`).join(", ") : formatPrice(item.price)}. View details.</span>
         </button>
         <AddButton label={item.name} onAdd={() => onAdd(item, sized ? size : undefined)} small />

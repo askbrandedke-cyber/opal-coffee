@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/brand/Brand";
-import { IconDirections, IconPin } from "@/components/brand/Icons";
-import { directionsUrl, navigation, siteConfig } from "@/content/site";
+import { IconDirections, IconPhone, IconPin, IconWhatsApp } from "@/components/brand/Icons";
+import { directionsUrl, navigation, siteConfig, telUrl } from "@/content/site";
+import { waOrder } from "@/lib/wa";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -61,6 +62,8 @@ export function Header() {
     };
   }, [open, close]);
 
+  const wa = waOrder();
+  const tel = telUrl();
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
@@ -81,7 +84,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-9 text-[0.78rem] font-medium uppercase tracking-[0.16em] text-ivory/85">
+          <ul className="flex items-center gap-7 text-[0.74rem] xl:gap-9 xl:text-[0.78rem] font-medium uppercase tracking-[0.16em] text-ivory/85">
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="nav-link py-2 transition-colors hover:text-ivory" aria-current={isActive(item.href) ? "page" : undefined}>
@@ -93,11 +96,14 @@ export function Header() {
         </nav>
 
         <div className="relative z-10 flex items-center gap-3">
-          <span className="hidden sm:inline-flex">
-            <Link href="/menu" className="btn btn-primary !min-h-11 !px-5 !text-[0.72rem]">
-              <span>Explore Menu</span>
-            </Link>
-          </span>
+          {wa && (
+            <span className="hidden sm:inline-flex">
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-11 !px-5 !text-[0.72rem]">
+                <IconWhatsApp width={16} height={16} />
+                <span>Order on WhatsApp</span>
+              </a>
+            </span>
+          )}
           <button
             ref={toggleRef}
             type="button"
@@ -138,7 +144,7 @@ export function Header() {
                       <Link
                         href={item.href}
                         aria-current={isActive(item.href) ? "page" : undefined}
-                        className="group flex items-baseline gap-4 py-1.5 font-display text-[2.7rem] leading-tight aria-[current=page]:text-caramel-soft"
+                        className="group flex items-baseline gap-4 py-1 font-display text-[2.4rem] leading-tight aria-[current=page]:text-caramel-soft"
                       >
                         <span className="eyebrow w-6 text-ivory/40">0{i + 1}</span>
                         <span className="transition-transform duration-500 group-hover:translate-x-2">{item.label}</span>
@@ -159,10 +165,26 @@ export function Header() {
                 <IconPin className="mt-0.5 shrink-0 text-caramel" />
                 {siteConfig.location.displayAddress}
               </p>
-              <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
-                <IconDirections width={18} height={18} />
-                <span>Get Directions</span>
-              </a>
+              <div className="grid gap-2">
+                {wa && (
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
+                    <IconWhatsApp width={18} height={18} />
+                    <span>Order on WhatsApp</span>
+                  </a>
+                )}
+                <div className="grid grid-cols-2 gap-2">
+                  {tel && (
+                    <a href={tel} className="btn btn-ghost-light w-full !px-4">
+                      <IconPhone width={18} height={18} />
+                      <span>Call</span>
+                    </a>
+                  )}
+                  <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className={`btn btn-ghost-light w-full !px-4 ${tel ? "" : "col-span-2"}`}>
+                    <IconDirections width={18} height={18} />
+                    <span>Directions</span>
+                  </a>
+                </div>
+              </div>
             </motion.div>
           </motion.div>
         )}

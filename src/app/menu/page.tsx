@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { MenuBook } from "@/components/menu/MenuBook";
+import { Signatures } from "@/components/menu/Signatures";
+import { Delivery } from "@/components/home/Delivery";
+import { IconWhatsApp } from "@/components/brand/Icons";
+import { waOrder } from "@/lib/wa";
 import { PageHero } from "@/components/ui/PageHero";
 import { menu, menuPhotos as P, sections } from "@/content/menu";
-import { siteConfig, siteUrl, telUrl } from "@/content/site";
+import { phoneLocal, siteConfig, siteUrl, telUrl } from "@/content/site";
 import { IconPhone } from "@/components/brand/Icons";
 
 export const metadata: Metadata = {
-  title: "Menu & Prices: Coffee, Breakfast, Pizza, Wings & More",
-  description: `The full Opal Coffee menu with prices in KES: ${menu.length}+ items from cappuccinos and mojitos to the Opal Breakfast, Rolex, pizza, wings, family platters and cakes. Astrol Petrol Station, Ngong.`,
+  title: "Menu & Prices: Breakfast, Coffee & Food in Ngong",
+  description: `The full Opal Coffee Ngong menu with prices in KES: ${menu.length}+ items from cappuccinos and mojitos to the Opal Breakfast, Rolex, pizza, wings, family platters and cakes. Order on WhatsApp 0712 644 444.`,
   alternates: { canonical: "/menu" },
 };
 
@@ -45,6 +49,7 @@ function menuJsonLd() {
 
 export default function MenuPage() {
   const tel = telUrl();
+  const wa = waOrder();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(menuJsonLd()).replace(/</g, "\\u003c") }} />
@@ -64,7 +69,8 @@ export default function MenuPage() {
       >
         <div className="flex flex-wrap items-center gap-3">
           <a href="#coffee" className="btn btn-primary"><span>Open the menu</span></a>
-          {tel && <a href={tel} className="btn btn-ghost-light"><IconPhone width={18} height={18} /><span>Order: {siteConfig.phone?.replace("+254 ", "0")}</span></a>}
+          {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light"><IconWhatsApp width={18} height={18} /><span>Order on WhatsApp</span></a>}
+          {tel && <a href={tel} className="btn btn-ghost-light"><IconPhone width={18} height={18} /><span>Call {phoneLocal}</span></a>}
         </div>
       </PageHero>
       <div className="bg-brand-green">
@@ -72,9 +78,11 @@ export default function MenuPage() {
           All prices in Kenya shillings · From Opal&apos;s printed menu · Availability may vary by day
         </p>
       </div>
+      <Signatures />
       <section aria-label="Menu">
         <MenuBook />
       </section>
+      <Delivery tone="light" />
     </>
   );
 }

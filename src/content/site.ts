@@ -2,19 +2,24 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  OPAL COFFEE — CENTRAL BUSINESS CONFIGURATION
  * ─────────────────────────────────────────────────────────────────────────────
- *  This is the single place to update business facts. Anything set to `null`
- *  is UNCONFIRMED and is automatically hidden on the public website — nothing
- *  is ever invented to fill the gap.
+ *  The single place to update business facts. Anything set to `null` is
+ *  UNCONFIRMED and is hidden (or shown as "to be confirmed") on the website.
+ *  Nothing is invented to fill a gap. See docs/MANAGEMENT-CHECKLIST.md.
  *
- *  ✅ Confirmed (from supplied brief / Opal's own branded photography):
- *     name, slogan "The Perfect Cup.", address, landmark, plus code, brand colours,
- *     phone 0712 644 444, menu & prices (Opal's printed menu)
- *  ❓ To confirm with the owner before launch:
- *     WhatsApp, email, Instagram/socials, opening hours
+ *  ✅ Confirmed by Opal management:
+ *     Business name OPAL COFFEE LIMITED · address (Astrol Petrol Station, Ngong
+ *     Town, First Floor, Kajiado County) · phone & WhatsApp 0712 644 444 ·
+ *     menu & prices (Opal's printed menu) · plus code 6GCRMM26+674
+ *  ❓ Waiting for management:
+ *     opening hours · holiday hours · Glovo / Bolt Food links · Google review
+ *     link · email · Instagram/Facebook/TikTok
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-export type DayHours = { days: string; open: string; close: string };
+export const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
+export type Day = (typeof DAYS)[number];
+/** `null` = not yet confirmed. `"closed"` = closed all day. Times are 24h "HH:MM". */
+export type DayHours = { open: string; close: string } | "closed" | null;
 
 export type SiteConfig = {
   name: string;
@@ -27,6 +32,7 @@ export type SiteConfig = {
   location: {
     displayAddress: string;
     streetAddress: string;
+    floor: string;
     locality: string;
     region: string;
     country: string;
@@ -38,28 +44,37 @@ export type SiteConfig = {
     lat: number;
     lng: number;
   };
-  phone: string | null; // e.g. "+254 7XX XXX XXX"
-  whatsapp: string | null; // digits only, international format, e.g. "2547XXXXXXXX"
+  phone: string | null; // international format, e.g. "+254 712 644 444"
+  whatsapp: string | null; // digits only, international format, e.g. "254712644444"
   email: string | null;
   instagramUrl: string | null;
   facebookUrl: string | null;
   tiktokUrl: string | null;
+  /** The "Write a review" link from Opal's Google Business Profile. */
   googleReviewsUrl: string | null;
-  hours: DayHours[] | null;
+  /** Opening hours for each day of the week (edit here only — every page reads this). */
+  hours: Record<Day, DayHours>;
+  /** e.g. "Christmas Day: 10:00 – 16:00". Leave empty when there is nothing to announce. */
+  holidayHours: string[];
+  /** Official delivery-platform store links. Buttons stay hidden until a link is set. */
+  delivery: { glovo: string | null; boltFood: string | null };
   currency: "KES";
 };
 
+const env = (v: string | undefined) => (v && v.trim() ? v.trim() : null);
+
 export const siteConfig: SiteConfig = {
   name: "Opal Coffee",
-  legalName: "Opal Coffee Shop",
+  legalName: "Opal Coffee Limited",
   slogan: "The Perfect Cup.",
-  tagline: "A Hidden Gem. A Perfect Pause.",
+  tagline: "Great Taste. Great Moments. Great Offers!",
   description:
-    "Opal Coffee is a welcoming café at Astrol Petrol Station on Ngong Road, Ngong — coffee, breakfast, Kenyan classics, cakes and fresh mojitos, served on Opal's own plates.",
+    "Opal Coffee is a coffee shop and restaurant in Ngong Town, on the first floor of Astrol Petrol Station: fresh coffee, breakfast, full meals, pizza, cakes, events and outside catering.",
   location: {
-    displayAddress: "Astrol Petrol Station, Ngong Road, Ngong, Kenya",
-    streetAddress: "Astrol Petrol Station, Ngong Road",
-    locality: "Ngong",
+    displayAddress: "Astrol Petrol Station, First Floor, Ngong Town, Kajiado County, Kenya",
+    streetAddress: "Astrol Petrol Station, First Floor",
+    floor: "First Floor",
+    locality: "Ngong Town",
     region: "Kajiado County",
     country: "Kenya",
     countryCode: "KE",
@@ -70,16 +85,42 @@ export const siteConfig: SiteConfig = {
     lat: -1.3494875,
     lng: 36.6607031,
   },
-  phone: "+254 712 644 444", // printed on Opal's menu as 0712 644 444
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || null,
+  phone: "+254 712 644 444",
+  whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER)?.replace(/\D/g, "") ?? "254712644444",
   email: null,
   instagramUrl: null,
   facebookUrl: null,
   tiktokUrl: null,
-  googleReviewsUrl: null,
-  hours: null,
+  googleReviewsUrl: env(process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL),
+  // ⚠️ Not yet confirmed: replace each null with { open: "07:00", close: "21:00" } or "closed".
+  hours: {
+    Monday: null,
+    Tuesday: null,
+    Wednesday: null,
+    Thursday: null,
+    Friday: null,
+    Saturday: null,
+    Sunday: null,
+  },
+  holidayHours: [],
+  delivery: {
+    glovo: env(process.env.NEXT_PUBLIC_GLOVO_URL),
+    boltFood: env(process.env.NEXT_PUBLIC_BOLT_FOOD_URL),
+  },
   currency: "KES",
 };
+
+/** Phone as Kenyans dial it: "0712 644 444". */
+export const phoneLocal = siteConfig.phone ? siteConfig.phone.replace(/^\+254\s?/, "0") : null;
+export const hoursKnown = DAYS.some((d) => siteConfig.hours[d] !== null);
+
+/** "07:00" → "7:00 am" */
+export function fmtTime(t: string) {
+  const [h, m] = t.split(":").map(Number);
+  const suffix = h >= 12 ? "pm" : "am";
+  const hh = h % 12 || 12;
+  return `${hh}:${String(m).padStart(2, "0")} ${suffix}`;
+}
 
 /* ── Derived helpers ─────────────────────────────────────────────────────── */
 
@@ -137,6 +178,7 @@ export function siteUrl() {
 export const navigation = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
+  { href: "/events", label: "Events" },
   { href: "/story", label: "Our Story" },
   { href: "/gallery", label: "Gallery" },
   { href: "/visit", label: "Visit" },

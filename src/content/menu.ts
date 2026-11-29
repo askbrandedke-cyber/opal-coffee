@@ -125,8 +125,8 @@ const draft: SectionDraft[] = [
     groups: [g("Espresso bar", [
       v("Espresso", sd(180, 220), "A short, intense shot."),
       i("Americano", 220, "Espresso lengthened with hot water."),
-      v("Cappuccino", sd(250, 300), "Espresso, steamed milk and a deep cap of foam.", { photo: P.cappuccinoCut, tags: ["signature"] }),
-      v("Caffe Latte", sd(300, 400), "Espresso and silky steamed milk, finished with latte art.", { photo: P.latte, tags: ["signature"] }),
+      v("Cappuccino", sd(250, 300), "Espresso, steamed milk and a deep cap of foam.", { photo: P.cappuccinoCut }),
+      v("Caffe Latte", sd(300, 400), "Espresso and silky steamed milk, finished with latte art.", { photo: P.latte }),
       v("Mocha", sd(300, 400), "Espresso, chocolate and steamed milk."),
       i("Cortado", 300, "Espresso cut with an equal splash of warm milk."),
       i("Macchiato", 230, "Espresso marked with a spoon of foam."),
@@ -171,7 +171,7 @@ const draft: SectionDraft[] = [
       i("Iced Herbal Tea", 350, undefined, { tags: ["iced"] }),
       i("Iced Passion Tea", 380, undefined, { tags: ["iced"] }),
     ]), g("Mocktails", [
-      i("Mojito", 350, "Kiwi, strawberry, passion or blueberry, with mint, lime and crushed ice.", { photo: P.mojitos, tags: ["iced", "signature"] }),
+      i("Mojito", 350, "Kiwi, strawberry, passion or blueberry, with mint, lime and crushed ice.", { photo: P.mojitos, tags: ["iced"] }),
       i("Pina Colada", 450, "Blueberry, pina, passion or strawberry.", { tags: ["iced"] }),
       i("Lemonade", 300, "Ocean blue, passion, strawberry, kiwi or blueberry.", { tags: ["iced"] }),
     ]), g("Milkshakes", [
@@ -194,8 +194,8 @@ const draft: SectionDraft[] = [
     id: "breakfast", label: "Breakfast", short: "Breakfast", tone: "orange", hero: P.opalBreakfast,
     blurb: "The Opal Breakfast, fluffy pancakes, homemade crepes, omelettes, burritos and a proper Rolex.",
     groups: [g("Signature breakfast", [
-      i("Opal Breakfast", 900, "2 eggs, sausages, home fries, baked beans, toast and African tea.", { photo: P.opalBreakfast, tags: ["signature"] }),
-      i("Opal Breakfast Combo", 1150, "2 eggs, sausages, parsley wedges or home fries, fruits, pancake and a single hot beverage.", { photo: P.opalCombo, tags: ["signature"] }),
+      i("Opal Breakfast", 900, "2 eggs, sausages, home fries, baked beans, toast and African tea.", { photo: P.opalBreakfast }),
+      i("Opal Breakfast Combo", 1150, "2 eggs, sausages, parsley wedges or home fries, fruits, pancake and a single hot beverage.", { photo: P.opalCombo }),
     ]), g("Pancakes", [
       i("Single Fluffy Pancake", 250, "One warm, fluffy pancake.", { photo: P.pancake }),
       i("Fluffy Pancake Stack", 500, "Three fluffy pancakes with chocolate sauce, honey and icing sugar.", { photo: P.pancakeStack }),
@@ -223,7 +223,7 @@ const draft: SectionDraft[] = [
       i("Egg, Sausage & Cheese Burrito", 550, "Scrambled eggs, sausage and cheese wrapped in a tortilla."),
       i("Egg, Avocado & Cheese Burrito", 450, "Scrambled eggs, avocado and cheese wrapped in a tortilla.", { tags: ["veg"] }),
     ], "Served with home fries"), g("Local favourite", [
-      i("Rolex", 250, "Eggs sautéed with onions and peppers, rolled in chapati.", { photo: P.rolex, tags: ["signature"] }),
+      i("Rolex", 250, "Eggs sautéed with onions and peppers, rolled in chapati.", { photo: P.rolex }),
       i("Rolex Combo", 500, "Rolex served with home fries and African tea."),
     ]), g("Porridge", [
       i("Oatmeal Porridge", 250),
@@ -290,7 +290,7 @@ const draft: SectionDraft[] = [
     blurb: "Flame-grilled burgers, toasted sandwiches and loaded wraps.",
     groups: [g("Beef burgers", [
       i("Beef Burger", 600), i("Cheese Burger", 700), i("BBQ Cheese Burger", 780),
-      i("Double Smash Burger", 1200, undefined, { tags: ["signature"] }), i("Mushroom & Cheese Burger", 950),
+      i("Double Smash Burger", 1200, undefined), i("Mushroom & Cheese Burger", 950),
       i("Hawaiian Burger", 800), i("Texas Burger (with egg)", 900),
     ], "Juicy, flame-grilled patties, served with fries, wedges, fruits or steamed vegetables"),
     g("Chicken burgers", [
@@ -314,8 +314,8 @@ const draft: SectionDraft[] = [
     id: "pizza", label: "Pizza", short: "Pizza", tone: "orange", hero: P.pizza, sizes: ["Medium", "Large"],
     blurb: "A perfectly baked crust with rich sauce, melted cheese and generous toppings.",
     groups: [g("Signature pizza", [
-      v("Chicken & Mushroom", ml(900, 1150), undefined, { photo: P.pizza, tags: ["signature"] }),
-      v("Opal Supreme", ml(950, 1200), "Chicken, beef vienna, pineapple, diced onions and peppers.", { photo: P.pizzaSupreme, tags: ["signature"] }),
+      v("Chicken & Mushroom", ml(900, 1150), undefined, { photo: P.pizza }),
+      v("Opal Supreme", ml(950, 1200), "Chicken, beef vienna, pineapple, diced onions and peppers.", { photo: P.pizzaSupreme }),
     ]), g("Classic pizza", [
       v("BBQ Chicken", ml(800, 1050)),
       v("Peri Peri Chicken", ml(800, 1050), undefined, { tags: ["spicy"] }),
@@ -368,7 +368,7 @@ const draft: SectionDraft[] = [
     groups: [g("Platters", [
       i("Platter 1 (2 people)", 2800, "Shawarma, medium pizza, 12 pc wings, chips, coleslaw and a 1 litre soda.", { tags: ["shareable"] }),
       i("Platter 2 (2–3 people)", 3000, "3 piece chicken, medium pizza, classic burger, chips, coleslaw and a 1 litre soda.", { tags: ["shareable"] }),
-      i("Platter 3 (3–4 people)", 3800, "Biryani rice, pilau, chips, sausage, ½ chicken, arosto, chapati, fruit salad, coleslaw, salsa and a 1 litre soda.", { photo: P.platter3, tags: ["shareable", "signature"] }),
+      i("Platter 3 (3–4 people)", 3800, "Biryani rice, pilau, chips, sausage, ½ chicken, arosto, chapati, fruit salad, coleslaw, salsa and a 1 litre soda.", { photo: P.platter3, tags: ["shareable"] }),
     ])],
   },
   {
@@ -417,6 +417,15 @@ const draft: SectionDraft[] = [
   },
 ];
 
+/**
+ * ── Signature dishes (management-selected) ──────────────────────────────────
+ *  These carry the "Opal signature" badge and appear in the Signature section.
+ *  Starting point: the dishes Opal's printed menu itself lists under "Signature"
+ *  (Signature Breakfast, Signature Pizza). Management can add or remove ids.
+ *  Never use this list for "bestsellers" without real sales data.
+ */
+export const signatureIds: string[] = ["opal-breakfast", "opal-breakfast-combo", "chicken-and-mushroom", "opal-supreme"];
+
 /* ── Build ids ─────────────────────────────────────────────────────────── */
 const slug = (s: string) => s.toLowerCase().replace(/[¼]/g, "quarter").replace(/[½]/g, "half").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -429,12 +438,14 @@ export const sections: MenuSection[] = draft.map((s) => ({
       let id = slug(d.name);
       if (used.has(id)) id = `${s.id}-${id}`;
       used.add(id);
-      return { ...d, id, section: s.id, group: grp.title };
+      const tags = signatureIds.includes(id) ? [...(d.tags ?? []), "signature" as Tag] : d.tags;
+      return { ...d, id, tags, section: s.id, group: grp.title };
     }),
   })),
 }));
 
 export const menu: MenuItem[] = sections.flatMap((s) => s.groups.flatMap((grp) => grp.items));
+export const signatures: MenuItem[] = signatureIds.map((id) => menu.find((x) => x.id === id)).filter((x): x is MenuItem => Boolean(x));
 export const menuById = Object.fromEntries(menu.map((x) => [x.id, x])) as Record<string, MenuItem>;
 export const maxPrice = Math.max(...menu.map((x) => Math.max(x.price, ...(x.variants ?? []).map((v) => v.price))));
 

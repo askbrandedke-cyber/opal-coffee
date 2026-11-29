@@ -10,35 +10,47 @@ import { directionsUrl, showPlaceholders, siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Our Story",
-  description: "Opal Coffee is a welcoming café on Ngong Road, Ngong — a hidden gem for good coffee, honest food and unhurried moments.",
+  description: "The story of Opal Coffee, a coffee shop and restaurant in Ngong Town: quality coffee, freshly prepared food, warm hospitality and a place for celebrations.",
   alternates: { canonical: "/story" },
 };
 
 /**
  * ───────────────────────────────────────────────────────────────────────────
- *  STORY COPY — EDITABLE DRAFT
- *  Written only from known facts (location, Opal's own photography, slogan).
- *  CONTENT GAPS for the owner to supply (never invented here):
- *    • Founder / team story, year opened, what inspired the name
+ *  STORY COPY: EDITABLE
+ *  Written only from verified facts (name, address, menu, Opal's own photos,
+ *  the slogan on Opal's plates). Waiting for management (never invented):
+ *    • Founding year, founder / team story, what inspired the name
  *    • Interior, exterior and team photography
- *  Set NEXT_PUBLIC_SHOW_PLACEHOLDERS=true to see where these will appear.
+ *  Add them by editing CHAPTERS below (and `FOUNDED` once confirmed).
  * ───────────────────────────────────────────────────────────────────────────
  */
+const FOUNDED: string | null = null; // e.g. "2023"
+
 const CHAPTERS = [
   {
     n: "01", eyebrow: "The name", title: ["A gem is something", <em key="a">you find.</em>],
-    body: "An opal holds light inside it — easy to miss from a distance, impossible to forget up close. That's the feeling we want Opal Coffee to have: tucked into a petrol station on Ngong Road, and quietly worth the stop.",
+    body: "An opal holds light inside it: easy to miss from a distance, impossible to forget up close. That's the feeling we want Opal Coffee to have, up on the first floor at Astrol Petrol Station in Ngong Town, and always worth the stop.",
     img: photo("croissant-and-tea", "A croissant and a glass mug of milky tea on a wooden table"),
   },
   {
-    n: "02", eyebrow: "The cup", title: ["“The perfect cup”", <em key="b">is a promise.</em>],
-    body: "It's printed on every Opal plate and saucer — and it's the standard behind every latte poured with a heart and every mojito built over crushed ice.",
-    img: stage("latte", "A café latte with heart latte art on an Opal Coffee saucer"),
+    n: "02", eyebrow: "Quality coffee", title: ["“The Perfect Cup”", <em key="b">is a promise.</em>],
+    body: "It's printed on every Opal plate and saucer, and it's the standard behind every espresso we pull, every latte poured with a heart and every pot of African tea.",
+    img: stage("latte", "A caffe latte with heart latte art on an Opal Coffee saucer"),
   },
   {
-    n: "03", eyebrow: "The kitchen", title: ["Breakfast to", <em key="c">Kenyan classics.</em>],
-    body: "Pancakes and full breakfasts for slow mornings. Ugali, stew and sukuma, pilau and grilled chicken for proper lunches. Pizza, wings and Black Forest cake for when the conversation runs long.",
+    n: "03", eyebrow: "Good food", title: ["Breakfast to", <em key="c">family platters.</em>],
+    body: "The Opal Breakfast and fluffy pancakes for slow mornings. Stews, grills, biryani and pilau for proper lunches. Pizza, wings and cake for when the conversation runs long. All freshly prepared in our kitchen.",
     img: photo("ugali-stew-wide", "Ugali with beef stew and greens from above"),
+  },
+  {
+    n: "04", eyebrow: "Hospitality", title: ["Come as a guest,", <em key="d">leave as a regular.</em>],
+    body: "Good hospitality is in the small things: a warm welcome, a table that's ready, and a team that remembers how you take your coffee. Whether you stay five minutes or the whole afternoon, we want you to feel looked after.",
+    img: photo("pancake-stack-2", "Pancake stack with chocolate drizzle served at Opal"),
+  },
+  {
+    n: "05", eyebrow: "Community & celebrations", title: ["A place for", <em key="e">your moments.</em>],
+    body: "Breakfast meetings, catch-ups with friends, birthdays, showers and family get-togethers. Opal is a place for the people of Ngong to gather, and when the party is elsewhere, our outside catering brings the food to you.",
+    img: photo("black-forest-cake-detail", "Black forest cake with cherries, ready for a celebration"),
   },
 ];
 
@@ -48,8 +60,8 @@ export default function StoryPage() {
     <>
       <PageHero
         eyebrow="Our story"
-        lines={["There's always time", <em key="t" className="opal-text">for a good coffee moment.</em>]}
-        intro={<>Opal Coffee is a welcoming café at {siteConfig.location.streetAddress}, {siteConfig.location.locality}. Here&apos;s what we&apos;re about.</>}
+        lines={["Good food. Great coffee.", <em key="t" className="opal-text">Warm welcomes.</em>]}
+        intro={<>{siteConfig.legalName} is a coffee shop and restaurant at {siteConfig.location.streetAddress}, {siteConfig.location.locality}{FOUNDED ? `, serving guests since ${FOUNDED}` : ""}. Here&apos;s what we&apos;re about.</>}
       />
 
       <section className="bg-cream py-24 sm:py-32">
@@ -62,7 +74,7 @@ export default function StoryPage() {
                 </MaskReveal>
               </div>
               <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
-                <Reveal><p className="eyebrow text-ember">{c.n} — {c.eyebrow}</p></Reveal>
+                <Reveal><p className="eyebrow text-ember">{c.n} · {c.eyebrow}</p></Reveal>
                 <h2 className="font-display text-title mt-5 text-espresso"><LineReveal lines={c.title} /></h2>
                 <DrawOnView className="mt-5 w-48"><OpalStroke /></DrawOnView>
                 <Reveal delay={0.1}><p className="text-lede mt-6 text-muted">{c.body}</p></Reveal>
@@ -73,15 +85,15 @@ export default function StoryPage() {
       </section>
 
       <section className="grain relative overflow-hidden bg-espresso py-24 text-ivory sm:py-32">
-        <CoffeeOrbit className="absolute -right-24 -top-24 h-96 w-96 text-ivory/10" text="NGONG ROAD · NEAR ZAMBIA STAGE · " />
+        <CoffeeOrbit className="absolute -right-24 -top-24 h-96 w-96 text-ivory/10" text="NGONG TOWN · NEAR ZAMBIA STAGE · " />
         <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Reveal><p className="eyebrow text-caramel-soft">04 — The place</p></Reveal>
-            <h2 className="font-display text-mega mt-5"><LineReveal lines={["Right on", <em key="n" className="opal-text">Ngong Road.</em>]} /></h2>
+            <Reveal><p className="eyebrow text-caramel-soft">06 · The place</p></Reveal>
+            <h2 className="font-display text-mega mt-5"><LineReveal lines={["Right here in", <em key="n" className="opal-text">Ngong Town.</em>]} /></h2>
             <Reveal delay={0.1}>
               <p className="text-lede mt-6 max-w-xl text-ivory/75">
-                You&apos;ll find us at Astrol Petrol Station on Ngong Road{siteConfig.location.nearbyLandmark ? `, near ${siteConfig.location.nearbyLandmark}` : ""}.
-                Easy to reach whether you&apos;re driving through, on your way home, or meeting a friend in town.
+                You&apos;ll find us on the first floor of Astrol Petrol Station, Ngong Town{siteConfig.location.nearbyLandmark ? `, near ${siteConfig.location.nearbyLandmark}` : ""}.
+                Easy to reach whether you&apos;re driving through, on your way home, or meeting friends in town.
               </p>
             </Reveal>
             <Reveal delay={0.2} className="mt-10 flex flex-col gap-3 sm:flex-row">

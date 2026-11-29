@@ -21,7 +21,7 @@ export function Discover() {
           <DrawOnView className="mt-6 w-56" delay={0.4}><OpalStroke /></DrawOnView>
           <Reveal delay={0.15}>
             <p className="text-lede mt-8 max-w-md text-muted">
-              Tucked into the rhythm of Ngong Road, Opal is a place to slow down, catch up, and enjoy a good coffee moment —
+              Up on the first floor in Ngong Town, Opal is a place to slow down, catch up, and enjoy a good coffee moment —
               with a kitchen that takes breakfast, Kenyan classics and cake just as seriously as the cup.
             </p>
           </Reveal>
@@ -50,7 +50,7 @@ export function Discover() {
           </Reveal>
 
           <Reveal delay={0.5} className="absolute -right-2 -top-12 hidden h-36 w-36 text-roast sm:block lg:-right-6">
-            <CoffeeOrbit text="HIDDEN GEM · NGONG ROAD · " className="h-full w-full" />
+            <CoffeeOrbit text="GREAT TASTE · NGONG TOWN · " className="h-full w-full" />
           </Reveal>
         </div>
       </div>

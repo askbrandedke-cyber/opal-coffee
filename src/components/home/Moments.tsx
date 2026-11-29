@@ -8,7 +8,7 @@ import { photo, stage } from "@/content/media";
 
 const MOMENTS = [
   { id: "morning", time: "Mornings", title: "Your Morning Reset", text: "A warm latte, a flaky croissant, and ten quiet minutes before the day begins.", image: stage("latte-croissant", "Latte with a croissant") },
-  { id: "break", time: "Midday", title: "A Quick Coffee Break", text: "Step off Ngong Road, refuel, and get back out there feeling better.", image: photo("pancake-stack-3", "Pancake stack on a wooden table") },
+  { id: "break", time: "Midday", title: "A Quick Coffee Break", text: "Step off the street, refuel, and get back out there feeling better.", image: photo("pancake-stack-3", "Pancake stack on a wooden table") },
   { id: "catchup", time: "Afternoons", title: "An Afternoon Catch-Up", text: "Cake, something cold and colourful, and a long overdue conversation.", image: photo("black-forest-cake", "Black Forest cake on a wooden table") },
   { id: "weekend", time: "Weekends", title: "Your Weekend Pause", text: "Pizza, wings and plates made for sharing — no rush at all.", image: photo("pizza-2", "Sausage and beef pizza on a wooden board") },
 ];

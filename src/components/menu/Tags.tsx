@@ -3,7 +3,7 @@ import { IconChili, IconLeaf, IconSmile, IconSnow, IconStar, IconUsers } from "@
 import type { Tag } from "@/content/menu";
 
 export const TAGS: { id: Tag; label: string; Icon: ComponentType<SVGProps<SVGSVGElement>>; cls: string }[] = [
-  { id: "signature", label: "Opal favourites", Icon: IconStar, cls: "text-ember" },
+  { id: "signature", label: "Opal signatures", Icon: IconStar, cls: "text-ember" },
   { id: "veg", label: "Vegetarian", Icon: IconLeaf, cls: "text-brand-green" },
   { id: "spicy", label: "Spicy", Icon: IconChili, cls: "text-[#c0392b]" },
   { id: "iced", label: "Iced", Icon: IconSnow, cls: "text-[#1f6f9a]" },

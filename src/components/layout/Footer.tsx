@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { OpeningHours } from "@/components/ui/OpeningHours";
 import { OpalMark } from "@/components/brand/Brand";
-import { IconArrowUpRight, IconClock, IconDirections, IconMail, IconPhone, IconPin } from "@/components/brand/Icons";
-import { directionsUrl, navigation, siteConfig, socialLinks, telUrl } from "@/content/site";
+import { IconArrowUpRight, IconDirections, IconMail, IconPhone, IconPin, IconWhatsApp } from "@/components/brand/Icons";
+import { directionsUrl, navigation, phoneLocal, siteConfig, socialLinks, telUrl } from "@/content/site";
+import { waGeneral } from "@/lib/wa";
 
 export function Footer() {
   const tel = telUrl();
+  const wa = waGeneral();
   const year = 2026;
   return (
     <footer className="grain relative overflow-hidden bg-obsidian text-ivory">
@@ -14,7 +17,7 @@ export function Footer() {
           <div className="lg:col-span-5">
             <OpalMark className="h-14 w-auto text-caramel-soft" style={{ ["--mark-bg" as string]: "#052417" }} />
             <p className="mt-8 max-w-sm font-display text-3xl leading-tight text-ivory/90">
-              The hidden gem of Ngong Road. <span className="italic text-caramel-soft">{siteConfig.slogan}</span>
+              Great taste, great moments in Ngong Town. <span className="italic text-caramel-soft">{siteConfig.slogan}</span>
             </p>
             <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-9">
               <IconDirections width={18} height={18} />
@@ -25,7 +28,7 @@ export function Footer() {
           <nav aria-label="Footer" className="lg:col-span-2">
             <h2 className="eyebrow text-ivory/45">Explore</h2>
             <ul className="mt-6 space-y-3 text-ivory/80">
-              {[...navigation, { href: "/contact", label: "Contact" }].map((n) => (
+              {[...navigation, { href: "/events#catering", label: "Outside Catering" }, { href: "/contact", label: "Contact" }].map((n) => (
                 <li key={n.href}><Link className="nav-link" href={n.href}>{n.label}</Link></li>
               ))}
             </ul>
@@ -35,11 +38,12 @@ export function Footer() {
             <h2 className="eyebrow text-ivory/45">Find us</h2>
             <address className="mt-6 space-y-4 not-italic text-ivory/80">
               <p className="flex gap-3"><IconPin className="mt-0.5 shrink-0 text-caramel" />
-                <span>{siteConfig.location.streetAddress}<br />{siteConfig.location.locality}, {siteConfig.location.country}
+                <span><span className="text-ivory">{siteConfig.legalName}</span><br />{siteConfig.location.streetAddress}<br />{siteConfig.location.locality}, {siteConfig.location.region}, {siteConfig.location.country}
                   {siteConfig.location.nearbyLandmark && <><br /><span className="text-ivory/55">Near {siteConfig.location.nearbyLandmark}</span></>}
                 </span>
               </p>
-              {tel && <p className="flex gap-3"><IconPhone className="shrink-0 text-caramel" /><a href={tel} className="nav-link">{siteConfig.phone}</a></p>}
+              {tel && <p className="flex gap-3"><IconPhone className="shrink-0 text-caramel" /><a href={tel} className="nav-link">{phoneLocal}</a></p>}
+              {wa && <p className="flex gap-3"><IconWhatsApp className="shrink-0 text-caramel" /><a href={wa} target="_blank" rel="noopener noreferrer" className="nav-link">WhatsApp {phoneLocal}</a></p>}
               {siteConfig.email && <p className="flex gap-3"><IconMail className="shrink-0 text-caramel" /><a href={`mailto:${siteConfig.email}`} className="nav-link">{siteConfig.email}</a></p>}
             </address>
           </div>
@@ -47,11 +51,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <h2 className="eyebrow text-ivory/45">Hours</h2>
             <div className="mt-6 text-ivory/80">
-              {siteConfig.hours ? (
-                <ul className="space-y-2">{siteConfig.hours.map((h) => <li key={h.days}><span className="text-ivory/55">{h.days}</span><br />{h.open} – {h.close}</li>)}</ul>
-              ) : (
-                <p className="flex gap-3 text-ivory/60"><IconClock className="mt-0.5 shrink-0 text-caramel" />Opening hours will be published here soon.</p>
-              )}
+              <OpeningHours tone="dark" compact />
             </div>
             {socialLinks.length > 0 && (
               <>
@@ -71,7 +71,7 @@ export function Footer() {
         </p>
 
         <div className="mt-6 flex flex-col gap-3 border-t border-ivory/10 pt-6 text-xs text-ivory/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {siteConfig.legalName}, Ngong, Kenya. All photography © Opal Coffee.</p>
+          <p>© {year} {siteConfig.legalName}, Ngong Town, Kajiado County, Kenya. All photography © Opal Coffee.</p>
           <p>This site uses no tracking cookies. Contact-form messages are used only to reply to you.</p>
         </div>
       </div>

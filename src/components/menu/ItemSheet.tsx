@@ -5,7 +5,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useIsClient } from "@/lib/useIsClient";
-import { IconClose, IconMinus, IconPlus } from "@/components/brand/Icons";
+import { IconClose, IconMinus, IconPlus, IconWhatsApp } from "@/components/brand/Icons";
+import { waItem } from "@/lib/wa";
 import { formatPrice, type MenuItem, type MenuSection } from "@/content/menu";
 import { TagBadges } from "./Tags";
 import { TONE } from "./tones";
@@ -37,6 +38,7 @@ function Sheet({ item, section, initialVariant, onClose, onAdd }: Props & { item
   const img = item.photo ?? section.hero;
   const isCutout = img.src.includes("-cutout");
   const unit = item.variants?.find((v) => v.label === variant)?.price ?? item.price;
+  const wa = waItem(item, variant, qty);
 
   useEffect(() => {
     const prevFocus = document.activeElement as HTMLElement | null;
@@ -46,7 +48,7 @@ function Sheet({ item, section, initialVariant, onClose, onAdd }: Props & { item
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab" && ref.current) {
-        const f = Array.from(ref.current.querySelectorAll<HTMLElement>("button:not([disabled])"));
+        const f = Array.from(ref.current.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]"));
         const i = f.indexOf(document.activeElement as HTMLElement);
         e.preventDefault();
         f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length]?.focus();
@@ -111,10 +113,15 @@ function Sheet({ item, section, initialVariant, onClose, onAdd }: Props & { item
                 <button type="button" onClick={() => setQty((q) => Math.min(30, q + 1))} aria-label="Increase quantity" className="flex h-12 w-12 items-center justify-center"><IconPlus /></button>
               </div>
               <button type="button" onClick={() => onAdd(item, variant, qty)} className="btn btn-dark flex-1 !px-5">
-                <span>Add · {formatPrice(unit * qty)}</span>
+                <span>Add to order · {formatPrice(unit * qty)}</span>
               </button>
             </div>
-            <p className="mt-3 text-xs text-muted">Prices from Opal&apos;s printed menu. Your list is sent to Opal to confirm.</p>
+            {wa && (
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-3 w-full">
+                <IconWhatsApp width={18} height={18} /><span>Order this on WhatsApp</span>
+              </a>
+            )}
+            <p className="mt-3 text-xs text-muted">Price from Opal&apos;s menu. Your order is confirmed only when the Opal team replies.</p>
           </div>
         </div>
       </motion.div>

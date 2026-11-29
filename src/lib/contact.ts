@@ -2,7 +2,7 @@
 export type ContactInput = { name: string; contact: string; subject: string; message: string };
 export type ContactErrors = Partial<Record<keyof ContactInput, string>>;
 
-export const SUBJECTS = ["General question", "Feedback", "Group or event enquiry", "Something else"] as const;
+export const SUBJECTS = ["General question", "Order question", "Feedback", "Event or catering enquiry", "Something else"] as const;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^\+?[\d\s()-]{9,16}$/;

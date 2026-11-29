@@ -1,4 +1,4 @@
-import { siteConfig, siteUrl, socialLinks } from "@/content/site";
+import { DAYS, siteConfig, siteUrl, socialLinks } from "@/content/site";
 
 /**
  * schema.org CafeOrCoffeeShop. Only verified facts are emitted:
@@ -9,15 +9,17 @@ export function localBusinessJsonLd() {
   const { location: l } = siteConfig;
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "CafeOrCoffeeShop",
+    "@type": ["CafeOrCoffeeShop", "Restaurant"],
     "@id": `${url}/#cafe`,
     name: siteConfig.name,
-    alternateName: siteConfig.legalName,
+    legalName: siteConfig.legalName,
     slogan: siteConfig.slogan,
     description: siteConfig.description,
     url,
     image: [`${url}/opengraph-image`],
-    servesCuisine: ["Coffee", "Breakfast", "Kenyan", "Cakes & pastries"],
+    servesCuisine: ["Coffee", "Breakfast", "Kenyan", "Pizza", "Burgers", "Cakes & pastries"],
+    priceRange: "KES 50 – 3,800",
+    hasMenu: `${url}/menu`,
     currenciesAccepted: siteConfig.currency,
     address: {
       "@type": "PostalAddress",
@@ -33,8 +35,10 @@ export function localBusinessJsonLd() {
   if (siteConfig.phone) data.telephone = siteConfig.phone;
   if (siteConfig.email) data.email = siteConfig.email;
   if (socialLinks.length) data.sameAs = socialLinks.map((s) => s.url);
-  if (siteConfig.hours) {
-    data.openingHours = siteConfig.hours.map((h) => `${h.days} ${h.open}-${h.close}`);
-  }
+  const spec = DAYS.flatMap((d) => {
+    const h = siteConfig.hours[d];
+    return h && h !== "closed" ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: `https://schema.org/${d}`, opens: h.open, closes: h.close }] : [];
+  });
+  if (spec.length) data.openingHoursSpecification = spec;
   return data;
 }

@@ -31,17 +31,17 @@ const manrope = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "Opal Coffee Ngong — A Hidden Gem on Ngong Road",
-    template: "%s · Opal Coffee, Ngong",
+    default: "Opal Coffee Ngong | Coffee Shop & Restaurant in Ngong Town",
+    template: "%s | Opal Coffee Ngong",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  keywords: ["Opal Coffee Ngong", "coffee shop Ngong", "café in Ngong", "Ngong Road café", "coffee near Zambia Stage", "Astrol Petrol Station Ngong"],
+  keywords: ["Opal Coffee Ngong", "restaurant in Ngong Town", "coffee shop in Ngong", "breakfast in Ngong", "food and drinks in Ngong", "restaurant for events in Ngong", "catering services in Ngong", "Astrol Petrol Station Ngong"],
   openGraph: {
     type: "website",
     locale: "en_KE",
     siteName: siteConfig.name,
-    title: "Opal Coffee — The Hidden Gem of Ngong",
+    title: "Opal Coffee Ngong | Great Taste. Great Moments. Great Offers!",
     description: siteConfig.description,
   },
   twitter: { card: "summary_large_image" },

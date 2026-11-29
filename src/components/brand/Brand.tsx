@@ -46,7 +46,7 @@ export function Wordmark({ className, tone = "light", showMark = true }: { class
 
 /** Coffee Orbit — rotating circular type around a cup rim. */
 export function CoffeeOrbit({
-  text = "OPAL COFFEE · THE PERFECT CUP · NGONG ROAD · ",
+  text = "OPAL COFFEE · THE PERFECT CUP · NGONG TOWN · ",
   className,
   spin = true,
 }: { text?: string; className?: string; spin?: boolean }) {
