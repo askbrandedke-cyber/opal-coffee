@@ -21,14 +21,14 @@ export function FindUs() {
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <Reveal><p className="eyebrow text-caramel-soft">Visit Opal Coffee</p></Reveal>
-          <h2 id="find-title" className="font-display text-mega mt-5"><LineReveal lines={["Find us along", <em key="s">Ngong Road.</em>]} /></h2>
+          <h2 id="find-title" className="font-display text-mega mt-5"><LineReveal lines={["Find us in", <em key="s">Ngong Town.</em>]} /></h2>
           <Reveal delay={0.15}>
             <dl className="mt-10 space-y-6 border-t border-ivory/15 pt-8">
               <div className="flex gap-4">
                 <dt><IconPin className="mt-1 text-caramel-soft" /><span className="sr-only">Address</span></dt>
                 <dd>
                   <span className="block text-ivory">{l.streetAddress}</span>
-                  <span className="text-white/65">{l.locality}, {l.country}</span>
+                  <span className="text-white/65">{l.locality}, {l.region}, {l.country}</span>
                   {l.nearbyLandmark && <span className="block text-sm text-ivory/50">Near {l.nearbyLandmark}</span>}
                 </dd>
               </div>

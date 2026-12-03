@@ -11,9 +11,9 @@ import { FindUs } from "@/components/home/FindUs";
 import { FinalCta } from "@/components/home/FinalCta";
 
 export const metadata: Metadata = {
-  title: { absolute: "Opal Coffee | Coffee Shop & Halal Restaurant along Ngong Road, Nairobi" },
+  title: { absolute: "Opal Coffee | Coffee Shop & Halal Restaurant in Ngong Town" },
   description:
-    "Opal Coffee, Astrol Petrol Station along Ngong Road: specialty coffee, halal food, weekly offers, food delivery on Glovo & Bolt Food, custom cakes, birthdays, baby showers, meetings and outside catering. Open daily 6 AM – 10 PM.",
+    "Opal Coffee, Astrol Petrol Station, Ngong Town: specialty coffee, halal food, weekly offers, food delivery on Glovo & Bolt Food, custom cakes, birthdays, baby showers, meetings and outside catering. Open daily 6 AM – 10 PM.",
   alternates: { canonical: "/" },
 };
 

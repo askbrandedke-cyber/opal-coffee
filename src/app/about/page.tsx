@@ -9,8 +9,8 @@ import { cutout, photo, stage } from "@/content/media";
 import { directionsUrl, showPlaceholders, siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "About Us: Coffee, Halal Food & Hospitality along Ngong Road",
-  description: "About Opal Coffee Limited, a coffee shop and halal restaurant at Astrol Petrol Station along Ngong Road, Nairobi: quality coffee, freshly prepared food, warm hospitality, meetings and celebrations.",
+  title: "About Us: Coffee, Halal Food & Hospitality in Ngong Town",
+  description: "About Opal Coffee Limited, a coffee shop and halal restaurant at Astrol Petrol Station in Ngong Town: quality coffee, freshly prepared food, warm hospitality, meetings and celebrations.",
   alternates: { canonical: "/about" },
 };
 
@@ -29,7 +29,7 @@ const FOUNDED: string | null = null; // e.g. "2023"
 const CHAPTERS = [
   {
     n: "01", eyebrow: "The name", title: ["A gem is something", <em key="a">you find.</em>],
-    body: "An opal holds light inside it: easy to miss from a distance, impossible to forget up close. That's the feeling we want Opal Coffee to have, at Astrol Petrol Station along Ngong Road, and always worth the stop.",
+    body: "An opal holds light inside it: easy to miss from a distance, impossible to forget up close. That's the feeling we want Opal Coffee to have, on the first floor of Astrol Petrol Station in Ngong Town, and always worth the stop.",
     img: photo("croissant-and-tea", "A croissant and a glass mug of milky tea on a wooden table"),
   },
   {
@@ -85,14 +85,14 @@ export default function StoryPage() {
       </section>
 
       <section className="grain relative overflow-hidden bg-espresso py-24 text-ivory sm:py-32">
-        <CoffeeOrbit className="absolute -right-24 -top-24 h-96 w-96 text-ivory/10" text="ALONG NGONG ROAD · ASTROL PETROL STATION · " />
+        <CoffeeOrbit className="absolute -right-24 -top-24 h-96 w-96 text-ivory/10" text="NGONG TOWN · ASTROL PETROL STATION · FIRST FLOOR · " />
         <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Reveal><p className="eyebrow text-caramel-soft">06 · The place</p></Reveal>
-            <h2 className="font-display text-mega mt-5"><LineReveal lines={["Right here,", <em key="n" className="opal-text">along Ngong Road.</em>]} /></h2>
+            <h2 className="font-display text-mega mt-5"><LineReveal lines={["Right here in", <em key="n" className="opal-text">Ngong Town.</em>]} /></h2>
             <Reveal delay={0.1}>
               <p className="text-lede mt-6 max-w-xl text-ivory/75">
-                You&apos;ll find us at Astrol Petrol Station along Ngong Road, open daily from 6 AM to 10 PM.
+                You&apos;ll find us on the first floor of Astrol Petrol Station in Ngong Town, open daily from 6 AM to 10 PM.
                 Easy to reach whether you&apos;re driving through, on your way home, or meeting friends in town.
               </p>
             </Reveal>

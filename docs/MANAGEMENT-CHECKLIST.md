@@ -3,7 +3,7 @@
 ## Live and confirmed
 
 * Business name **Opal Coffee Limited**. Phone & WhatsApp **0712 644 444**
-* Address shown: **Astrol Petrol Station, along Ngong Road, Nairobi, Kenya** (see item 1)
+* Address: **Astrol Petrol Station, Ngong Town, First Floor** (Kajiado County, Kenya), confirmed by the owner
 * Hours: **daily 6:00 AM – 10:00 PM** (Africa/Nairobi), with a live "Open now / Closed" indicator
 * Official **Glovo** and **Bolt Food** store links (header ORDER ONLINE → /order, home, menu, footer)
 * Weekly offers from the approved posters (docs/OFFERS.md)
@@ -14,7 +14,6 @@
 
 | # | Item | Why / where |
 |---|---|---|
-| 1 | **Confirm the address wording.** The website brief says "along Ngong Road, Nairobi"; the weekly-specials posters say "Ngong Town, First Floor". The website uses the brief's wording | `src/content/site.ts` → `location` |
 | 2 | **End date for "This week's specials"** (Steak & Eggs, Chicken Breast & Eggs, Chicken Strips & Fries) | `src/content/offers.ts` |
 | 3 | Do in-store offer prices also apply on Glovo / Bolt Food? (currently stated as "not confirmed") | `PLATFORM_NOTE` in offers.ts |
 | 4 | **Venue photos as files** (booths, dining room, counter, window table, terrace) | docs/PHOTOS.md |

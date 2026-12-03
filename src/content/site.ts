@@ -7,8 +7,8 @@
  *  Nothing is invented to fill a gap. See docs/MANAGEMENT-CHECKLIST.md.
  *
  *  ✅ Confirmed by Opal management (latest brief, Dec 2026):
- *     Business name OPAL COFFEE LIMITED · address "Astrol Petrol Station, along
- *     Ngong Road, Nairobi" · phone & WhatsApp 0712 644 444 · hours daily
+ *     Business name OPAL COFFEE LIMITED · address "Astrol Petrol Station, Ngong
+ *     Town, First Floor" (confirmed by the owner, Dec 2026) · phone & WhatsApp 0712 644 444 · hours daily
  *     6:00 AM – 10:00 PM · Glovo & Bolt Food store links · halal cuisine ·
  *     menu & prices (Opal's printed menu) · map pin: plus code 6GCRMM26+674
  *  ❓ Waiting for management:
@@ -69,13 +69,13 @@ export const siteConfig: SiteConfig = {
   slogan: "Great Taste. Great Moments. Great Offers!",
   tagline: "The Perfect Cup.",
   description:
-    "Opal Coffee is a coffee shop and halal restaurant at Astrol Petrol Station along Ngong Road, Nairobi: specialty coffee, breakfast, full meals, celebration cakes, events, meetings and outside catering. Open daily 6 AM – 10 PM.",
+    "Opal Coffee is a coffee shop and halal restaurant at Astrol Petrol Station in Ngong Town: specialty coffee, breakfast, full meals, celebration cakes, events, meetings and outside catering. Open daily 6 AM – 10 PM.",
   location: {
-    displayAddress: "Astrol Petrol Station, along Ngong Road, Nairobi, Kenya",
-    streetAddress: "Astrol Petrol Station, along Ngong Road",
-    floor: "",
-    locality: "Nairobi",
-    region: "Nairobi",
+    displayAddress: "Astrol Petrol Station, Ngong Town, First Floor",
+    streetAddress: "Astrol Petrol Station, First Floor",
+    floor: "First Floor",
+    locality: "Ngong Town",
+    region: "Kajiado County",
     country: "Kenya",
     countryCode: "KE",
     nearbyLandmark: "Zambia Stage",

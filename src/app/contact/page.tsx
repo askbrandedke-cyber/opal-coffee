@@ -8,7 +8,7 @@ import { waGeneral } from "@/lib/wa";
 
 export const metadata: Metadata = {
   title: "Contact Us: Call or WhatsApp 0712 644 444",
-  description: "Contact Opal Coffee along Ngong Road, Nairobi: call or WhatsApp 0712 644 444, send an enquiry, or visit us at Astrol Petrol Station. Open daily 6 AM – 10 PM.",
+  description: "Contact Opal Coffee in Ngong Town: call or WhatsApp 0712 644 444, send an enquiry, or visit us at Astrol Petrol Station. Open daily 6 AM – 10 PM.",
   alternates: { canonical: "/contact" },
 };
 

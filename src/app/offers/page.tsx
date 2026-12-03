@@ -10,7 +10,7 @@ import { waOrder } from "@/lib/wa";
 
 export const metadata: Metadata = {
   title: "Weekly Offers: Monday Burger & Shake Combo and This Week's Specials",
-  description: "Opal Coffee weekly offers along Ngong Road: Monday Burger & Shake Combos at KSh 950, plus this week's specials from KSh 640. Order on WhatsApp 0712 644 444.",
+  description: "Opal Coffee weekly offers in Ngong Town: Monday Burger & Shake Combos at KSh 950, plus this week's specials from KSh 640. Order on WhatsApp 0712 644 444.",
   alternates: { canonical: "/offers" },
 };
 

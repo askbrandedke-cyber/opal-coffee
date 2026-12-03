@@ -6,7 +6,7 @@ import { phoneLocal, telUrl } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Order Online: Glovo, Bolt Food & WhatsApp Delivery",
-  description: "Order Opal Coffee online for food delivery along Ngong Road and around Nairobi: official Glovo and Bolt Food stores, or WhatsApp 0712 644 444 for collection and delivery.",
+  description: "Order Opal Coffee online for food delivery in and around Ngong Town: official Glovo and Bolt Food stores, or WhatsApp 0712 644 444 for collection and delivery.",
   alternates: { canonical: "/order" },
 };
 

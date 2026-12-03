@@ -14,7 +14,7 @@ import { waGeneral } from "@/lib/wa";
 
 export const metadata: Metadata = {
   title: "Visit Us: Directions, Hours & Contact",
-  description: "Find Opal Coffee at Astrol Petrol Station along Ngong Road, Nairobi. Open daily 6 AM – 10 PM. Directions, phone and WhatsApp 0712 644 444.",
+  description: "Find Opal Coffee at Astrol Petrol Station in Ngong Town. Open daily 6 AM – 10 PM. Directions, phone and WhatsApp 0712 644 444.",
   alternates: { canonical: "/visit" },
 };
 
@@ -26,8 +26,8 @@ export default function VisitPage() {
 
   const faqs = [
     { q: "Where exactly is Opal Coffee?", a: `Inside ${l.streetAddress}, ${l.locality}. Search for plus code ${l.plusCodeShort} or tap “Get Directions” for the exact spot.` },
-    ...(l.nearbyLandmark ? [{ q: "Is there a landmark nearby?", a: `Yes. Opal is near ${l.nearbyLandmark} along Ngong Road. If you're coming by matatu, ${l.nearbyLandmark} is the stage to ask for.` }] : []),
-    { q: "Make sure you're heading to the right Astrol", a: "There's more than one Astrol station around Nairobi. Opal is at the Astrol Petrol Station along Ngong Road. Our directions link uses Opal's exact location, so you won't end up at a different Astrol." },
+    ...(l.nearbyLandmark ? [{ q: "Is there a landmark nearby?", a: `Yes. Opal is near ${l.nearbyLandmark} in Ngong Town. If you're coming by matatu, ${l.nearbyLandmark} is the stage to ask for.` }] : []),
+    { q: "Make sure you're heading to the right Astrol", a: "There's more than one Astrol station around Nairobi. Opal is on the first floor of the Astrol Petrol Station in Ngong Town. Our directions link uses Opal's exact location, so you won't end up at a different Astrol." },
     { q: "Can I see the menu before I come?", a: "Yes. The full menu with prices in KES is online, and you can send your order on WhatsApp before you arrive." },
     { q: "Do you host events or do outside catering?", a: "Yes. We host birthdays, showers, meetings and group meals, and we cater outside events. See the Events & Catering page or WhatsApp us." },
     { q: "What are the opening hours?", a: hoursSummary() },

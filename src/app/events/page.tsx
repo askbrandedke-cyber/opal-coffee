@@ -13,9 +13,9 @@ import { whatsappUrl } from "@/content/site";
 import { serviceOpener } from "@/lib/enquiry";
 
 export const metadata: Metadata = {
-  title: "Events & Celebrations: Birthday & Baby Shower Venue in Nairobi",
+  title: "Events & Celebrations: Birthday & Baby Shower Venue in Ngong Town",
   description:
-    "Celebrate at Opal Coffee along Ngong Road: birthdays, baby showers, graduations, anniversaries, family gatherings and corporate get-togethers, with halal food, great coffee and custom cakes. Enquire online or on WhatsApp 0712 644 444.",
+    "Celebrate at Opal Coffee in Ngong Town: birthdays, baby showers, graduations, anniversaries, family gatherings and corporate get-togethers, with halal food, great coffee and custom cakes. Enquire online or on WhatsApp 0712 644 444.",
   alternates: { canonical: "/events" },
 };
 
@@ -33,7 +33,7 @@ export default function EventsPage() {
       <PageHero
         eyebrow="Events & celebrations"
         lines={["Every occasion deserves", <em key="m" className="opal-text">a special place.</em>]}
-        intro="Birthdays, baby showers, graduations and get-togethers along Ngong Road, with great food, amazing coffee and a warm welcome."
+        intro="Birthdays, baby showers, graduations and get-togethers in Ngong Town, with great food, amazing coffee and a warm welcome."
         aside={<Image src={P.platter.src} alt={P.platter.alt} width={P.platter.width} height={P.platter.height} preload loading="eager" sizes="(min-width:1024px) 30vw, 80vw" className="mx-auto w-5/6 max-w-md drop-shadow-[0_40px_60px_rgb(0_0_0/0.55)] lg:w-full" />}
       >
         <div className="flex flex-col gap-3 sm:flex-row">

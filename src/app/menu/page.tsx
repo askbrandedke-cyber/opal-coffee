@@ -11,7 +11,7 @@ import { phoneLocal, siteConfig, siteUrl, telUrl } from "@/content/site";
 import { IconPhone } from "@/components/brand/Icons";
 
 export const metadata: Metadata = {
-  title: "Menu & Prices: Coffee, Breakfast & Halal Food along Ngong Road",
+  title: "Menu & Prices: Coffee, Breakfast & Halal Food in Ngong Town",
   description: `The full Opal Coffee Ngong menu with prices in KES: ${menu.length}+ items from cappuccinos and mojitos to the Opal Breakfast, Rolex, pizza, wings, family platters and cakes. Order on WhatsApp 0712 644 444.`,
   alternates: { canonical: "/menu" },
 };

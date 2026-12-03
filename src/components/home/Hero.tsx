@@ -22,7 +22,7 @@ export function Hero() {
         {/* Copy */}
         <div className="relative z-10 lg:col-span-7">
           <p className="fade-up flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-caramel-soft" style={{ ["--d" as string]: "0ms" }}>
-            <span className="flex items-center gap-2"><IconPin width={14} height={14} />Astrol Petrol Station · Ngong Road</span>
+            <span className="flex items-center gap-2"><IconPin width={14} height={14} />Astrol Petrol Station · Ngong Town</span>
             <OpenStatus className="normal-case tracking-normal text-white/75" />
           </p>
           <h1 id="hero-title" className="font-display mt-6 font-medium text-[clamp(3rem,7.4vw,7rem)] leading-[0.92]">
@@ -30,7 +30,7 @@ export function Hero() {
             <span className="mask-line"><span className="opal-text italic" style={{ ["--d" as string]: "200ms" }}>A Place for Every Moment.</span></span>
           </h1>
           <p className="fade-up text-lede mt-7 max-w-xl text-white/75" style={{ ["--d" as string]: "450ms" }}>
-            Discover exceptional coffee, delicious halal cuisine and memorable experiences at Opal Coffee, your favourite destination along Ngong Road.
+            Discover exceptional coffee, delicious halal cuisine and memorable experiences at Opal Coffee, your favourite destination in Ngong Town.
           </p>
           <div className="fade-up mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ ["--d" as string]: "580ms" }}>
             <ButtonLink href="/menu" arrow>Explore Our Menu</ButtonLink>

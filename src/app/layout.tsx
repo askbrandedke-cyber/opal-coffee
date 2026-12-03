@@ -32,12 +32,12 @@ const manrope = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "Opal Coffee | Coffee Shop & Halal Restaurant along Ngong Road",
+    default: "Opal Coffee | Coffee Shop & Halal Restaurant in Ngong Town",
     template: "%s | Opal Coffee",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  keywords: ["Opal Coffee", "coffee shop along Ngong Road", "halal restaurant Ngong Road", "coffee shop in Nairobi", "birthday celebration venue Nairobi", "baby shower venue Nairobi", "outside catering Nairobi", "customised birthday cakes Nairobi", "business meeting coffee shop Nairobi", "food delivery Ngong Road"],
+  keywords: ["Opal Coffee Ngong", "coffee shop in Ngong Town", "halal restaurant Ngong", "restaurant in Ngong Town", "birthday celebration venue Ngong", "baby shower venue Ngong", "outside catering Ngong and Nairobi", "customised birthday cakes Ngong", "business meeting coffee shop Ngong", "food delivery Ngong Town"],
   openGraph: {
     type: "website",
     locale: "en_KE",

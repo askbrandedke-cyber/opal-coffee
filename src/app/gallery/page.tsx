@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Gallery: Food, Coffee & Moments",
-  description: "Photos of Opal Coffee along Ngong Road, Nairobi: our food, coffee and venue, straight from the Opal kitchen.",
+  description: "Photos of Opal Coffee in Ngong Town: our food, coffee and venue, straight from the Opal kitchen.",
   alternates: { canonical: "/gallery" },
 };
 

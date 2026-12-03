@@ -12,9 +12,9 @@ import { menuPhotos as P } from "@/content/menu";
 import { directionsUrl } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Our Services: Outside Catering, Custom Cakes & Business Meetings in Nairobi",
+  title: "Our Services: Outside Catering, Custom Cakes & Business Meetings in Ngong",
   description:
-    "Outside catering in Nairobi with halal cuisine, customised celebration cakes (order 24 hours ahead), and a business-friendly coffee shop along Ngong Road for meetings and work sessions. Enquire online or on WhatsApp.",
+    "Outside catering in Ngong and Nairobi with halal cuisine, customised celebration cakes (order 24 hours ahead), and a business-friendly coffee shop in Ngong Town for meetings and work sessions. Enquire online or on WhatsApp.",
   alternates: { canonical: "/services" },
 };
 
