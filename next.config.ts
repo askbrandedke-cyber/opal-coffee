@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
     deviceSizes: [420, 640, 828, 1080, 1280, 1600, 1920],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  async redirects() {
+    return [{ source: "/story", destination: "/about", permanent: true }];
+  },
   async headers() {
     return [
       {

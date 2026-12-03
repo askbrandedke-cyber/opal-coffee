@@ -158,7 +158,7 @@ export function MenuBook() {
   return (
     <div className="bg-cream">
       {/* ── Finder ─────────────────────────────────────────────────── */}
-      <div className="border-b border-espresso/10 bg-cream/92 backdrop-blur-xl lg:sticky lg:top-[68px] lg:z-30">
+      <div className="border-b border-espresso/10 bg-cream/92 backdrop-blur-xl lg:sticky lg:top-[84px] lg:z-30">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-4 sm:px-8 lg:flex-row lg:items-center lg:gap-6">
           <label className="relative lg:w-60 lg:shrink-0 xl:w-72">
             <span className="sr-only">Search the menu</span>
@@ -212,7 +212,7 @@ export function MenuBook() {
       </div>
 
       {/* ── Phone chapter rail ────────────────────────────────────── */}
-      <nav aria-label="Menu chapters" className="sticky top-[60px] z-30 border-b border-espresso/10 bg-cream/95 backdrop-blur-xl sm:top-[68px] lg:hidden">
+      <nav aria-label="Menu chapters" className="sticky top-[76px] z-30 border-b border-espresso/10 bg-cream/95 backdrop-blur-xl sm:top-[84px] lg:hidden">
         <div ref={railRef} className="no-scrollbar flex gap-2 overflow-x-auto px-4 py-2.5">
           <button type="button" onClick={() => { window.scrollTo({ top: (searchRef.current?.getBoundingClientRect().top ?? 0) + scrollY - 140, behavior: reduce ? "auto" : "smooth" }); searchRef.current?.focus({ preventScroll: true }); }}
             aria-label="Search the menu" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-espresso text-ivory"><IconSearch width={17} height={17} /></button>
@@ -237,7 +237,7 @@ export function MenuBook() {
 
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 pb-32 pt-10 sm:px-8 lg:grid-cols-[minmax(320px,400px)_1fr] lg:gap-16 lg:pt-14 xl:grid-cols-[430px_1fr]">
         <aside className="hidden lg:block">
-          <div className="sticky top-[176px]">
+          <div className="sticky top-[192px]">
             <MenuDial sections={ALL} active={dial.idx} rotation={dial.rot} counts={counts} from={from} progress={progress} onSelect={jump} />
           </div>
         </aside>
@@ -274,7 +274,7 @@ export function MenuBook() {
           <motion.div
             key="preview"
             aria-hidden="true"
-            className="pointer-events-none fixed left-0 top-0 z-40 hidden w-64 overflow-hidden rounded-[1.4rem] bg-espresso shadow-[0_30px_60px_-20px_rgb(5_36_23/0.6)] lg:block"
+            className="pointer-events-none fixed left-0 top-0 z-40 hidden w-64 overflow-hidden rounded-[1.4rem] bg-espresso shadow-[0_30px_60px_-20px_rgb(48_32_22/0.6)] lg:block"
             style={{ x: spx, y: spy }}
             initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -306,7 +306,7 @@ export function MenuBook() {
           <motion.button
             type="button"
             onClick={() => setTrayOpen(true)}
-            className="fixed bottom-20 right-4 z-40 flex h-16 items-center gap-3 rounded-full bg-espresso pl-2 pr-5 text-ivory shadow-[0_20px_40px_-12px_rgb(5_36_23/0.6)] md:bottom-6 md:right-6"
+            className="fixed bottom-20 right-4 z-40 flex h-16 items-center gap-3 rounded-full bg-espresso pl-2 pr-5 text-ivory shadow-[0_20px_40px_-12px_rgb(48_32_22/0.6)] md:bottom-6 md:right-6"
             initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 90, opacity: 0 }}
             aria-label={`Your order: ${order.count} ${order.count === 1 ? "item" : "items"}, ${formatPrice(order.total)}`}
           >
@@ -366,7 +366,7 @@ function Chapter({ section: s, index, size, onSize, query, register, onOpen, onA
       ref={register}
       aria-labelledby={`h-${s.id}`}
       hidden={hidden}
-      className="scroll-mt-[128px] pb-20 sm:scroll-mt-[136px] lg:scroll-mt-[170px] lg:pb-28"
+      className="scroll-mt-[144px] pb-20 sm:scroll-mt-[152px] lg:scroll-mt-[186px] lg:pb-28"
     >
       {/* Chapter opener */}
       <div className="relative overflow-hidden rounded-[2rem] text-ivory" style={{ backgroundColor: TONE[s.tone] }}>
@@ -440,7 +440,7 @@ function PlateCard({ item, tone, size, onOpen, onAdd }: { item: MenuItem; tone: 
   const price = item.variants?.find((v) => v.label === size)?.price ?? item.price;
   const wa = waItem(item, size);
   return (
-    <article className="group overflow-hidden rounded-[1.4rem] bg-ivory shadow-[0_20px_40px_-30px_rgb(5_36_23/0.5)]">
+    <article className="group overflow-hidden rounded-[1.4rem] bg-ivory shadow-[0_20px_40px_-30px_rgb(48_32_22/0.5)]">
       <button type="button" onClick={onOpen} className="relative block aspect-[3/2] w-full overflow-hidden" style={{ backgroundColor: tone }} aria-label={`See ${item.name}`} data-cursor="View">
         <Image src={p.src} alt={p.alt} fill sizes="256px" className={`${p.src.includes("-cutout") ? "object-contain p-4" : "object-cover"} transition-transform duration-700 ease-[var(--ease-opal)] group-hover:scale-[1.07]`} />
       </button>

@@ -1,30 +1,43 @@
-# Adding Opal Coffee photographs
+# Opal Coffee photographs: asset management
 
-Only Opal's own photographs go on the website: no stock images and no AI-generated food.
+Only Opal's own photographs go on the website. No stock images, and no AI-generated food or venues.
 
-## 1. Send the originals
+## Where photos live
 
-Send full-resolution originals (JPG/HEIC straight from the camera or phone). Don't use WhatsApp-compressed copies. For each photo, add a note of what is in it, and confirm that anyone who can be recognised (staff, guests) has agreed to appear.
+```
+public/images/opal/
+  branding/   logo (original file, never redrawn)
+  interior/   booths, dining room, counter, window tables
+  outdoor/    terrace
+  meetings/   work sessions, conversations (with people's permission)
+  food/       dish photos (e.g. weekly specials)
+  offers/     offer photos (burger combos)
+  coffee/     coffee & drinks
+  cakes/      celebration cakes
+  events/     celebrations hosted at Opal (with guests' permission)
+assets/originals/   untouched originals, kept for re-processing
+```
 
-## 2. What we're still looking for
+Older dish photos from the first build stay in `/images/menu`, `/images/photos`, `/images/cutouts`, `/images/stage`.
 
-| Gallery category | Needed | Also used on |
-|---|---|---|
-| Restaurant interior | Seating, counter, coffee bar, first-floor view | Home page, Our Story |
-| Restaurant exterior | Entrance and signage at Astrol Petrol Station | Visit page |
-| Staff & hospitality | The team at work (with permission) | Our Story |
-| Events & celebrations | Birthdays, showers, meetings hosted at Opal (with guests' permission) | Events page cards |
-| Behind the scenes | Kitchen, baking, latte art | Gallery |
-| Food & meals / Coffee & beverages | Any dish on the menu without a photo (see `docs/MENU-PRICE-CHECKLIST.md`, items marked "no photo") | Menu page |
+## The manifest: `src/content/assets.ts`
 
-## 3. How a developer adds them
+Each **slot** names one place on the site (e.g. `interior/counter` is used by the location section, About and Gallery). A slot is used automatically once `public/images/opal/<slot>.webp` exists and its size is in `src/content/image-dims.json`. Until then the section uses a documented fallback photo, so the live site never shows a broken image or an empty placeholder.
 
-1. Check each photo: keep only sharp, well-lit, on-brand images. Not every upload has to be published.
-2. Export to WebP, about 1600px on the long side (`scripts/process-images.py` does this). Never stretch or upscale.
-3. Save it as `public/images/gallery/<category>/<name>.webp` (event photos go in `public/images/events/`).
-4. Add its pixel size to `src/content/image-dims.json`.
-5. Reference it:
-   * Gallery: add a line in `src/content/gallery.ts` with a descriptive alt text.
-   * Events: swap the `image` of the matching event in `src/content/events.ts`.
-   * Menu: add `photo: m("name", "alt text")` to the item in `src/content/menu.ts`.
-6. Run `npm run build` and check the page on a phone before deploying.
+| Slot | Status |
+|---|---|
+| branding/logo | ✅ from the weekly-specials poster PDF (transparent PNG/WebP). A higher-resolution original (SVG) is welcome |
+| food/steak-and-eggs, food/chicken-breast-and-eggs, food/chicken-strips-and-fries | ✅ from the posters |
+| offers/beef-cheese-burger-combo, offers/chicken-cheese-burger-combo | ✅ from the posters (the original photos, not the poster artwork) |
+| interior/booths, interior/dining-room, interior/counter, interior/window-table, outdoor/terrace | ⏳ photos were shared in chat; **send them as files** |
+| meetings/work-session | ⏳ photo shows a recognisable guest; needs his permission before use |
+| food/sizzling-chicken, food/sizzling-beef | ⏳ not yet supplied |
+| cakes/celebration-cake, events/celebration | ⏳ not yet supplied |
+
+## Adding photos
+
+1. Inspect each photo. Publish only sharp, natural, on-brand images, and only with permission from anyone recognisable.
+2. Light corrections only (brightness, white balance, contrast, gentle sharpening, cropping). Never regenerate or replace food or furniture.
+3. Keep the original in `assets/originals/`. Export WebP (~1600–2000px long side) to the slot path, e.g. `public/images/opal/interior/counter.webp`.
+4. Add `"/images/opal/interior/counter.webp": [width, height]` to `src/content/image-dims.json`.
+5. `npm run build`. The photo now appears in every section that uses the slot, plus the Gallery category ("Our Interior", "Outdoor Seating", …), which appears automatically.

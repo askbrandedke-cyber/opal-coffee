@@ -73,7 +73,7 @@ export function FoodEditorial() {
           </div>
 
           <motion.div style={{ y: yFloat, rotate: rFloat }} aria-hidden="true" className="pointer-events-none absolute -top-28 right-[34%] hidden w-[19%] lg:block">
-            <Image src={floating.src} alt="" width={floating.width} height={floating.height} sizes="24vw" className="drop-shadow-[0_40px_40px_rgb(5_36_23/0.35)]" />
+            <Image src={floating.src} alt="" width={floating.width} height={floating.height} sizes="24vw" className="drop-shadow-[0_40px_40px_rgb(48_32_22/0.35)]" />
           </motion.div>
         </div>
 

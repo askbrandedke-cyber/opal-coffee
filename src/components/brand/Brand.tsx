@@ -21,7 +21,7 @@ export function OpalMark({ glow = true, className, ...rest }: SVGProps<SVGSVGEle
       <path d="M94 44h14a6 6 0 0 1 0 12H94" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
       {/* bean */}
       <ellipse cx="50" cy="50" rx="13" ry="18" transform="rotate(28 50 50)" fill="currentColor" />
-      <path d="M44 36c8 5 2 14 9 20 4 3 3 8 1 10" stroke="var(--mark-bg, #052417)" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M44 36c8 5 2 14 9 20 4 3 3 8 1 10" stroke="var(--mark-bg, #1f150e)" strokeWidth="2.6" strokeLinecap="round" />
       {glow && <path d="M14 34A40 40 0 0 1 58 7" stroke="url(#opal-arc)" strokeWidth="3.5" strokeLinecap="round" />}
     </svg>
   );
@@ -33,7 +33,7 @@ export function Wordmark({ className, tone = "light", showMark = true }: { class
       {showMark && (
         <OpalMark
           className="h-7 w-auto"
-          style={{ ["--mark-bg" as string]: tone === "light" ? "#052417" : "#f7f3ea" }}
+          style={{ ["--mark-bg" as string]: tone === "light" ? "#1f150e" : "#f7f3ea" }}
         />
       )}
       <span className="flex flex-col leading-none">

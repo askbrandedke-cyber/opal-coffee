@@ -3,9 +3,9 @@
 A cinematic, mobile-first website for **Opal Coffee, Astrol Petrol Station, Ngong Road, Ngong, Kenya**.
 Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 and Motion.
 
-Pages: **Home · Menu · Events & Catering · Our Story · Gallery · Visit · Contact**, plus sitemap, robots, social preview image and structured data.
+Pages: **Home · Menu · Weekly Offers · Order Online · Our Services · Events & Celebrations · Gallery · About Us · Visit · Contact**, plus sitemap, robots, social preview image and structured data.
 
-**Management guides:** `docs/MANAGEMENT-CHECKLIST.md` (information still needed), `docs/MENU-PRICE-CHECKLIST.md` (sign-off for every menu item and price, regenerate with `npm run checklist`), `docs/PHOTOS.md` (adding photographs).
+**Management guides:** `docs/MANAGEMENT-CHECKLIST.md` (information still needed), `docs/OFFERS.md` (weekly offers), `docs/PHOTOS.md` (photo slots & assets), `docs/ANALYTICS.md` (tracking), `docs/MENU-PRICE-CHECKLIST.md` (sign-off for every menu item and price, regenerate with `npm run checklist`), `docs/PHOTOS.md` (adding photographs).
 
 ---
 
@@ -43,15 +43,16 @@ All business content lives in `src/content/`. Anything set to `null` is **unconf
 |---|---|---|
 | Address, phone & WhatsApp (0712 644 444), email, socials | `src/content/site.ts` | Replace `null` with the real value |
 | Opening hours & holiday hours | `src/content/site.ts` → `hours`, `holidayHours` | Per day: `{ open: "07:00", close: "21:00" }`, `"closed"`, or `null` (= to be confirmed). Every page reads this one setting |
-| Special offers | `src/content/offers.ts` | Each offer has start/end dates and disappears by itself after its end date |
-| Events & catering cards | `src/content/events.ts` | Swap in real event photos when available |
+| Weekly offers | `src/content/offers.ts` | See docs/OFFERS.md. Days, dates, featured/active; expired offers hide themselves (Nairobi time) |
+| Photos (venue, offers, cakes, logo) | `src/content/assets.ts` + `public/images/opal/` | See docs/PHOTOS.md |
+| Services, events & enquiry form | `src/app/services`, `src/app/events`, `src/lib/enquiry.ts` | One enquiry system for catering, birthdays, baby showers, events, cakes (24-hour rule) and meetings |
 | Signature dishes | `src/content/menu.ts` → `signatureIds` | Management-selected only |
 | Glovo / Bolt Food / Google review links | Vercel env vars (see `.env.example`) | Buttons stay hidden until set |
 | Menu: 12 chapters, every item and price (KES) | `src/content/menu.ts` | Transcribed from Opal's printed menu. Edit a number to change a price; copy a line to add a dish. Sizes use `v("Name", [["Single", 250], ["Double", 300]])` |
 | Home "Signature pours" slider | `src/content/showcase.ts` | |
 | Gallery photos & captions | `src/content/gallery.ts` | |
 | Guest reviews | `src/content/reviews.ts` | Only real, attributable reviews you have permission to publish. While empty, the section invites feedback instead |
-| Story page copy | `src/app/story/page.tsx` | `CHAPTERS` array at the top |
+| About Us copy | `src/app/about/page.tsx` | `CHAPTERS` array at the top (/story redirects here) |
 
 ### Adding photos
 

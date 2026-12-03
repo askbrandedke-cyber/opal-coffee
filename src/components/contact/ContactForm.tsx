@@ -66,7 +66,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-[2rem] bg-ivory p-6 shadow-[0_30px_60px_-40px_rgb(5_36_23/0.5)] sm:p-10" aria-describedby="form-note">
+    <form onSubmit={onSubmit} noValidate className="rounded-[2rem] bg-ivory p-6 shadow-[0_30px_60px_-40px_rgb(48_32_22/0.5)] sm:p-10" aria-describedby="form-note">
       <AnimatePresence>
         {errList.length > 0 && (
           <motion.div ref={summaryRef} tabIndex={-1} role="alert" className="mb-6 rounded-2xl border border-[#a2402f]/40 bg-[#a2402f]/5 p-5 text-sm text-[#7c2f22] focus:outline-none"

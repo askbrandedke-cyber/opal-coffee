@@ -49,7 +49,7 @@ export function MenuDial({ sections, active, rotation, counts, from, progress, o
         </svg>
 
         {/* Centre plate */}
-        <div className="absolute left-1/2 top-1/2 aspect-square w-[54%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full shadow-[inset_0_0_0_6px_rgb(255_255_255/0.85),0_30px_60px_-30px_rgb(5_36_23/0.6)]">
+        <div className="absolute left-1/2 top-1/2 aspect-square w-[54%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full shadow-[inset_0_0_0_6px_rgb(255_255_255/0.85),0_30px_60px_-30px_rgb(48_32_22/0.6)]">
           <AnimatePresence initial={false}>
             <motion.div
               key={s.id}
@@ -79,7 +79,7 @@ export function MenuDial({ sections, active, rotation, counts, from, progress, o
                   onClick={() => onSelect(k)}
                   aria-label={`${sec.label}${empty ? " (no matches)" : ""}`}
                   aria-current={on ? "true" : undefined}
-                  className={`group absolute right-0 top-0 flex -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full transition-[width,height,opacity,box-shadow] duration-500 ${on ? "h-16 w-16 shadow-[0_0_0_4px_var(--color-caramel),0_12px_28px_-8px_rgb(5_36_23/0.6)]" : "h-11 w-11 shadow-[0_0_0_2px_rgb(255_255_255/0.95),0_8px_18px_-8px_rgb(5_36_23/0.5)] hover:shadow-[0_0_0_3px_var(--color-caramel)]"} ${empty ? "opacity-30" : ""}`}
+                  className={`group absolute right-0 top-0 flex -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full transition-[width,height,opacity,box-shadow] duration-500 ${on ? "h-16 w-16 shadow-[0_0_0_4px_var(--color-caramel),0_12px_28px_-8px_rgb(48_32_22/0.6)]" : "h-11 w-11 shadow-[0_0_0_2px_rgb(255_255_255/0.95),0_8px_18px_-8px_rgb(48_32_22/0.5)] hover:shadow-[0_0_0_3px_var(--color-caramel)]"} ${empty ? "opacity-30" : ""}`}
                   style={{ backgroundColor: TONE[sec.tone] }}
                   initial={false}
                   animate={{ rotate: -theta }}

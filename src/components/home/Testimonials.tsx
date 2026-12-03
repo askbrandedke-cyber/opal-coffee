@@ -26,7 +26,7 @@ export function Testimonials() {
         {items.length > 0 ? (
           <ul className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
             {items.map((r, i) => (
-              <li key={i} className="w-[85vw] max-w-md shrink-0 snap-start rounded-[1.75rem] bg-ivory p-8 shadow-[0_30px_60px_-35px_rgb(5_36_23/0.4)]">
+              <li key={i} className="w-[85vw] max-w-md shrink-0 snap-start rounded-[1.75rem] bg-ivory p-8 shadow-[0_30px_60px_-35px_rgb(48_32_22/0.4)]">
                 <blockquote>
                   <p className="font-display text-2xl leading-snug text-espresso">“{r.quote}”</p>
                   <footer className="mt-6 text-sm text-muted">
@@ -37,7 +37,7 @@ export function Testimonials() {
             ))}
           </ul>
         ) : (
-          <Reveal className="mt-12 grid items-center gap-8 rounded-[2rem] bg-ivory p-8 shadow-[0_30px_60px_-40px_rgb(5_36_23/0.4)] sm:p-12 lg:grid-cols-[1fr_auto]">
+          <Reveal className="mt-12 grid items-center gap-8 rounded-[2rem] bg-ivory p-8 shadow-[0_30px_60px_-40px_rgb(48_32_22/0.4)] sm:p-12 lg:grid-cols-[1fr_auto]">
             <div>
               <p aria-hidden="true" className="flex gap-1 text-caramel">{[0, 1, 2, 3, 4].map((i) => <IconStar key={i} width={22} height={22} />)}</p>
               <p className="font-display mt-4 text-3xl leading-tight text-espresso sm:text-4xl">Been to Opal? We&apos;d love to hear about it.</p>

@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Intro } from "@/components/layout/Intro";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { AnalyticsProvider } from "@/components/layout/AnalyticsProvider";
 import { Cursor } from "@/components/layout/Cursor";
 import { Providers } from "@/components/layout/Providers";
 import { siteConfig, siteUrl } from "@/content/site";
@@ -31,17 +32,17 @@ const manrope = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "Opal Coffee Ngong | Coffee Shop & Restaurant in Ngong Town",
-    template: "%s | Opal Coffee Ngong",
+    default: "Opal Coffee | Coffee Shop & Halal Restaurant along Ngong Road",
+    template: "%s | Opal Coffee",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  keywords: ["Opal Coffee Ngong", "restaurant in Ngong Town", "coffee shop in Ngong", "breakfast in Ngong", "food and drinks in Ngong", "restaurant for events in Ngong", "catering services in Ngong", "Astrol Petrol Station Ngong"],
+  keywords: ["Opal Coffee", "coffee shop along Ngong Road", "halal restaurant Ngong Road", "coffee shop in Nairobi", "birthday celebration venue Nairobi", "baby shower venue Nairobi", "outside catering Nairobi", "customised birthday cakes Nairobi", "business meeting coffee shop Nairobi", "food delivery Ngong Road"],
   openGraph: {
     type: "website",
     locale: "en_KE",
     siteName: siteConfig.name,
-    title: "Opal Coffee Ngong | Great Taste. Great Moments. Great Offers!",
+    title: "Opal Coffee | Great Taste. Great Moments. Great Offers!",
     description: siteConfig.description,
   },
   twitter: { card: "summary_large_image" },
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#052417",
+  themeColor: "#1f150e",
   width: "device-width",
   initialScale: 1,
 };
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </ViewTransition>
           <Footer />
           <MobileActionBar />
+          <AnalyticsProvider />
           <Cursor />
         </Providers>
         <script

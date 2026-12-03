@@ -6,13 +6,13 @@
  *  UNCONFIRMED and is hidden (or shown as "to be confirmed") on the website.
  *  Nothing is invented to fill a gap. See docs/MANAGEMENT-CHECKLIST.md.
  *
- *  ✅ Confirmed by Opal management:
- *     Business name OPAL COFFEE LIMITED · address (Astrol Petrol Station, Ngong
- *     Town, First Floor, Kajiado County) · phone & WhatsApp 0712 644 444 ·
- *     menu & prices (Opal's printed menu) · plus code 6GCRMM26+674
+ *  ✅ Confirmed by Opal management (latest brief, Dec 2026):
+ *     Business name OPAL COFFEE LIMITED · address "Astrol Petrol Station, along
+ *     Ngong Road, Nairobi" · phone & WhatsApp 0712 644 444 · hours daily
+ *     6:00 AM – 10:00 PM · Glovo & Bolt Food store links · halal cuisine ·
+ *     menu & prices (Opal's printed menu) · map pin: plus code 6GCRMM26+674
  *  ❓ Waiting for management:
- *     opening hours · holiday hours · Glovo / Bolt Food links · Google review
- *     link · email · Instagram/Facebook/TikTok
+ *     holiday hours · Google review link · email · Instagram/Facebook/TikTok
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -66,16 +66,16 @@ const env = (v: string | undefined) => (v && v.trim() ? v.trim() : null);
 export const siteConfig: SiteConfig = {
   name: "Opal Coffee",
   legalName: "Opal Coffee Limited",
-  slogan: "The Perfect Cup.",
-  tagline: "Great Taste. Great Moments. Great Offers!",
+  slogan: "Great Taste. Great Moments. Great Offers!",
+  tagline: "The Perfect Cup.",
   description:
-    "Opal Coffee is a coffee shop and restaurant in Ngong Town, on the first floor of Astrol Petrol Station: fresh coffee, breakfast, full meals, pizza, cakes, events and outside catering.",
+    "Opal Coffee is a coffee shop and halal restaurant at Astrol Petrol Station along Ngong Road, Nairobi: specialty coffee, breakfast, full meals, celebration cakes, events, meetings and outside catering. Open daily 6 AM – 10 PM.",
   location: {
-    displayAddress: "Astrol Petrol Station, First Floor, Ngong Town, Kajiado County, Kenya",
-    streetAddress: "Astrol Petrol Station, First Floor",
-    floor: "First Floor",
-    locality: "Ngong Town",
-    region: "Kajiado County",
+    displayAddress: "Astrol Petrol Station, along Ngong Road, Nairobi, Kenya",
+    streetAddress: "Astrol Petrol Station, along Ngong Road",
+    floor: "",
+    locality: "Nairobi",
+    region: "Nairobi",
     country: "Kenya",
     countryCode: "KE",
     nearbyLandmark: "Zambia Stage",
@@ -92,20 +92,21 @@ export const siteConfig: SiteConfig = {
   facebookUrl: null,
   tiktokUrl: null,
   googleReviewsUrl: env(process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL),
-  // ⚠️ Not yet confirmed: replace each null with { open: "07:00", close: "21:00" } or "closed".
+  // Confirmed: daily 6:00 AM – 10:00 PM (Africa/Nairobi). Per day: { open, close } | "closed" | null.
   hours: {
-    Monday: null,
-    Tuesday: null,
-    Wednesday: null,
-    Thursday: null,
-    Friday: null,
-    Saturday: null,
-    Sunday: null,
+    Monday: { open: "06:00", close: "22:00" },
+    Tuesday: { open: "06:00", close: "22:00" },
+    Wednesday: { open: "06:00", close: "22:00" },
+    Thursday: { open: "06:00", close: "22:00" },
+    Friday: { open: "06:00", close: "22:00" },
+    Saturday: { open: "06:00", close: "22:00" },
+    Sunday: { open: "06:00", close: "22:00" },
   },
   holidayHours: [],
+  // Official Opal Coffee storefronts (confirmed by management). Env vars can override.
   delivery: {
-    glovo: env(process.env.NEXT_PUBLIC_GLOVO_URL),
-    boltFood: env(process.env.NEXT_PUBLIC_BOLT_FOOD_URL),
+    glovo: env(process.env.NEXT_PUBLIC_GLOVO_URL) ?? "https://glovo.go.link/open?link_type=store&store_id=598032&adjust_t=s321jkn",
+    boltFood: env(process.env.NEXT_PUBLIC_BOLT_FOOD_URL) ?? "https://food.bolt.eu/en/320/p/5032610-opal-coffee?utm_source=share_provider&utm_medium=product&utm_content=menu_header",
   },
   currency: "KES",
 };
@@ -113,6 +114,13 @@ export const siteConfig: SiteConfig = {
 /** Phone as Kenyans dial it: "0712 644 444". */
 export const phoneLocal = siteConfig.phone ? siteConfig.phone.replace(/^\+254\s?/, "0") : null;
 export const hoursKnown = DAYS.some((d) => siteConfig.hours[d] !== null);
+/** "Daily 6:00 am – 10:00 pm" when every day matches, else null. */
+export const hoursLine = (() => {
+  const first = siteConfig.hours.Monday;
+  if (!first || first === "closed") return null;
+  const same = DAYS.every((d) => { const h = siteConfig.hours[d]; return h && h !== "closed" && h.open === first.open && h.close === first.close; });
+  return same ? `Daily ${fmtTime(first.open)} – ${fmtTime(first.close)}` : null;
+})();
 
 /** "07:00" → "7:00 am" */
 export function fmtTime(t: string) {
@@ -175,11 +183,43 @@ export function siteUrl() {
   return process.env.NODE_ENV === "production" ? "https://opal-coffee.vercel.app" : "http://localhost:3000";
 }
 
-export const navigation = [
+export type NavItem = { href: string; label: string; children?: { href: string; label: string; note?: string }[] };
+
+/** Services drop-down (each item lands on the matching section). */
+export const serviceLinks = [
+  { href: "/services#catering", label: "Outside Catering", note: "Corporate, private & family events" },
+  { href: "/events#birthday", label: "Birthday Celebrations", note: "Great food, coffee & cake" },
+  { href: "/events#baby-shower", label: "Baby Showers", note: "Warm, elegant gatherings" },
+  { href: "/events#occasions", label: "Private Events", note: "Graduations, anniversaries & more" },
+  { href: "/services#cakes", label: "Customised Cakes", note: "Order 24 hours ahead" },
+  { href: "/services#meetings", label: "Meetings & Workspaces", note: "Coffee meetings & work sessions" },
+];
+
+export const navigation: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
-  { href: "/events", label: "Events" },
-  { href: "/story", label: "Our Story" },
+  { href: "/offers", label: "Weekly Offers" },
+  { href: "/services", label: "Our Services", children: serviceLinks },
+  { href: "/events", label: "Events & Celebrations" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/visit", label: "Visit" },
-] as const;
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact" },
+];
+
+/** Opening state in Africa/Nairobi (UTC+3, no daylight saving). */
+export function nairobiNow(at = Date.now()) {
+  const d = new Date(at + 3 * 3600_000);
+  const day = DAYS[(d.getUTCDay() + 6) % 7];
+  const minutes = d.getUTCHours() * 60 + d.getUTCMinutes();
+  return { date: d.toISOString().slice(0, 10), day, minutes, iso: d.toISOString().slice(0, 16) };
+}
+
+export function openState(at = Date.now()) {
+  const { day, minutes } = nairobiNow(at);
+  const h = siteConfig.hours[day];
+  if (!h || h === "closed") return { known: h === "closed", open: false, label: h === "closed" ? "Closed today" : null };
+  const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  const o = toMin(h.open), c = toMin(h.close);
+  if (minutes >= o && minutes < c) return { known: true, open: true, label: `Open now · until ${fmtTime(h.close)}` };
+  return { known: true, open: false, label: minutes < o ? `Closed · opens ${fmtTime(h.open)}` : `Closed · opens ${fmtTime(h.open)} tomorrow` };
+}

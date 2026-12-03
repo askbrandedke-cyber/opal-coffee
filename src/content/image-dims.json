@@ -630,5 +630,29 @@
   "/images/menu/muffin-cutout.webp": [
     402,
     331
+  ],
+  "/images/opal/offers/beef-cheese-burger-combo.webp": [
+    288,
+    384
+  ],
+  "/images/opal/offers/chicken-cheese-burger-combo.webp": [
+    768,
+    1024
+  ],
+  "/images/opal/food/steak-and-eggs.webp": [
+    288,
+    384
+  ],
+  "/images/opal/food/chicken-breast-and-eggs.webp": [
+    450,
+    600
+  ],
+  "/images/opal/food/chicken-strips-and-fries.webp": [
+    450,
+    600
+  ],
+  "/images/opal/branding/logo.webp": [
+    387,
+    282
   ]
 }

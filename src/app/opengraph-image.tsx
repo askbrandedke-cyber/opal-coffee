@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Opal Coffee, Ngong Town: Great Taste. Great Moments. Great Offers! A caffe latte on an Opal Coffee saucer.";
+export const alt = "Opal Coffee along Ngong Road: Great Taste. Great Moments. Great Offers! A caffe latte on an Opal Coffee saucer.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -18,9 +18,9 @@ export default async function Image() {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "radial-gradient(circle at 75% 50%, #0b5a31 0%, #052417 62%)", color: "#faf8f4", fontFamily: "Cormorant" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "radial-gradient(circle at 75% 50%, #0b5a31 0%, #1f150e 62%)", color: "#faf8f4", fontFamily: "Cormorant" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 0 0 72px", width: 700 }}>
-          <div style={{ fontSize: 18, letterSpacing: 6, whiteSpace: "nowrap", color: "#ffbf6e", fontFamily: "Cormorant" }}>NGONG TOWN · ASTROL PETROL STATION · 1ST FLOOR</div>
+          <div style={{ fontSize: 18, letterSpacing: 6, whiteSpace: "nowrap", color: "#ffbf6e", fontFamily: "Cormorant" }}>ASTROL PETROL STATION · ALONG NGONG ROAD</div>
           <div style={{ fontSize: 80, lineHeight: 1, marginTop: 24, whiteSpace: "nowrap" }}>Great Taste.</div>
           <div style={{ fontSize: 80, lineHeight: 1, whiteSpace: "nowrap" }}>Great Moments.</div>
           <div style={{ fontSize: 80, lineHeight: 1, fontStyle: "italic", color: "#ffbf6e", whiteSpace: "nowrap" }}>Great Offers!</div>

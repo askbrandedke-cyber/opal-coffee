@@ -1,38 +1,33 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { Discover } from "@/components/home/Discover";
-import { SpecialOffers } from "@/components/home/SpecialOffers";
+import { WeeklyOffers } from "@/components/offers/WeeklyOffers";
 import { DrinkShowcase } from "@/components/home/DrinkShowcase";
 import { FoodEditorial } from "@/components/home/FoodEditorial";
 import { Delivery } from "@/components/home/Delivery";
-import { EventsTeaser } from "@/components/home/EventsTeaser";
-import { Ritual } from "@/components/home/Ritual";
-import { Moments } from "@/components/home/Moments";
-import { Testimonials } from "@/components/home/Testimonials";
+import { ServicesShowcase } from "@/components/home/ServicesShowcase";
+import { MeetingsTeaser } from "@/components/home/MeetingsTeaser";
 import { SocialGallery } from "@/components/home/SocialGallery";
 import { FindUs } from "@/components/home/FindUs";
 import { FinalCta } from "@/components/home/FinalCta";
 
 export const metadata: Metadata = {
-  title: { absolute: "Opal Coffee Ngong | Coffee Shop & Restaurant in Ngong Town" },
+  title: { absolute: "Opal Coffee | Coffee Shop & Halal Restaurant along Ngong Road, Nairobi" },
   description:
-    "Opal Coffee is a coffee shop and restaurant in Ngong Town (Astrol Petrol Station, First Floor): breakfast, coffee, full meals, pizza and cakes, WhatsApp ordering, events and outside catering. Call 0712 644 444.",
+    "Opal Coffee, Astrol Petrol Station along Ngong Road: specialty coffee, halal food, weekly offers, food delivery on Glovo & Bolt Food, custom cakes, birthdays, baby showers, meetings and outside catering. Open daily 6 AM – 10 PM.",
   alternates: { canonical: "/" },
 };
 
+/** Home flow: hero → offers → food & coffee → delivery → services → meetings → venue → location → contact. */
 export default function Home() {
   return (
     <>
       <Hero />
-      <SpecialOffers />
-      <Discover />
+      <WeeklyOffers />
       <DrinkShowcase />
       <FoodEditorial />
       <Delivery />
-      <EventsTeaser />
-      <Ritual />
-      <Moments />
-      <Testimonials />
+      <ServicesShowcase />
+      <MeetingsTeaser />
       <SocialGallery />
       <FindUs />
       <FinalCta />

@@ -14,7 +14,7 @@ import { waGeneral } from "@/lib/wa";
 
 export const metadata: Metadata = {
   title: "Visit Us: Directions, Hours & Contact",
-  description: "Find Opal Coffee, a restaurant and coffee shop in Ngong Town: Astrol Petrol Station, First Floor, Kajiado County, near Zambia Stage. Directions, opening hours, phone and WhatsApp 0712 644 444.",
+  description: "Find Opal Coffee at Astrol Petrol Station along Ngong Road, Nairobi. Open daily 6 AM – 10 PM. Directions, phone and WhatsApp 0712 644 444.",
   alternates: { canonical: "/visit" },
 };
 
@@ -26,8 +26,8 @@ export default function VisitPage() {
 
   const faqs = [
     { q: "Where exactly is Opal Coffee?", a: `Inside ${l.streetAddress}, ${l.locality}. Search for plus code ${l.plusCodeShort} or tap “Get Directions” for the exact spot.` },
-    ...(l.nearbyLandmark ? [{ q: "Is there a landmark nearby?", a: `Yes. Opal is near ${l.nearbyLandmark} in Ngong Town. If you're coming by matatu, ${l.nearbyLandmark} is the stage to ask for.` }] : []),
-    { q: "Make sure you're heading to the right Astrol", a: "There's more than one Astrol station around Nairobi. Opal is on the first floor of the Astrol station in Ngong Town, Kajiado County. Our directions link uses the exact location so you won't end up at a different Astrol." },
+    ...(l.nearbyLandmark ? [{ q: "Is there a landmark nearby?", a: `Yes. Opal is near ${l.nearbyLandmark} along Ngong Road. If you're coming by matatu, ${l.nearbyLandmark} is the stage to ask for.` }] : []),
+    { q: "Make sure you're heading to the right Astrol", a: "There's more than one Astrol station around Nairobi. Opal is at the Astrol Petrol Station along Ngong Road. Our directions link uses Opal's exact location, so you won't end up at a different Astrol." },
     { q: "Can I see the menu before I come?", a: "Yes. The full menu with prices in KES is online, and you can send your order on WhatsApp before you arrive." },
     { q: "Do you host events or do outside catering?", a: "Yes. We host birthdays, showers, meetings and group meals, and we cater outside events. See the Events & Catering page or WhatsApp us." },
     { q: "What are the opening hours?", a: hoursSummary() },
@@ -51,7 +51,7 @@ export default function VisitPage() {
         <div className="mx-auto grid max-w-[1440px] gap-6 px-5 sm:px-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7"><MapFacade className="aspect-[4/3] w-full lg:h-full lg:min-h-[34rem] lg:aspect-auto" /></Reveal>
           <div className="grid gap-6 lg:col-span-5">
-            <Reveal className="rounded-[2rem] bg-ivory p-8 shadow-[0_24px_50px_-36px_rgb(5_36_23/0.5)]">
+            <Reveal className="rounded-[2rem] bg-ivory p-8 shadow-[0_24px_50px_-36px_rgb(48_32_22/0.5)]">
               <h2 className="eyebrow flex items-center gap-2 text-ember"><IconPin width={16} height={16} />Address</h2>
               <address className="mt-4 not-italic"><span className="block text-sm font-semibold uppercase tracking-[0.12em] text-muted">{siteConfig.legalName}</span><span className="mt-1 block font-display text-3xl leading-tight text-espresso">{l.streetAddress}<br />{l.locality}, {l.region}</span></address>
               <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -59,7 +59,7 @@ export default function VisitPage() {
                 <a href={plusCodeUrl} target="_blank" rel="noopener noreferrer" className="nav-link text-sm text-muted">What&apos;s a plus code?</a>
               </div>
             </Reveal>
-            <Reveal delay={0.08} className="rounded-[2rem] bg-ivory p-8 shadow-[0_24px_50px_-36px_rgb(5_36_23/0.5)]">
+            <Reveal delay={0.08} className="rounded-[2rem] bg-ivory p-8 shadow-[0_24px_50px_-36px_rgb(48_32_22/0.5)]">
               <h2 className="eyebrow flex items-center gap-2 text-ember"><IconClock width={16} height={16} />Hours</h2>
               <div className="mt-4"><OpeningHours /></div>
             </Reveal>

@@ -8,7 +8,7 @@ import { waGeneral } from "@/lib/wa";
 
 export const metadata: Metadata = {
   title: "Contact Us: Call or WhatsApp 0712 644 444",
-  description: "Contact Opal Coffee in Ngong Town: call or WhatsApp 0712 644 444, send a message, or visit us at Astrol Petrol Station, First Floor, Kajiado County.",
+  description: "Contact Opal Coffee along Ngong Road, Nairobi: call or WhatsApp 0712 644 444, send an enquiry, or visit us at Astrol Petrol Station. Open daily 6 AM – 10 PM.",
   alternates: { canonical: "/contact" },
 };
 
@@ -20,7 +20,13 @@ export default function ContactPage() {
       <PageHero eyebrow="Contact" lines={["Say hello", <em key="h" className="opal-text">to Opal.</em>]} intro={<>Questions, feedback or an event idea? WhatsApp or call <span className="text-ivory">{phoneLocal}</span>, or send a message and the team will get back to you.</>} />
       <section className="bg-cream py-20 sm:py-28">
         <div className="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-7"><ContactForm /></div>
+          <div className="lg:col-span-7">
+            <div className="mb-6 flex flex-col gap-3 rounded-[1.5rem] bg-brand-green p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-display text-2xl leading-tight">Planning a celebration, catering, a cake or a meeting?</p>
+              <a href="/services#enquire" className="btn btn-primary shrink-0 !min-h-11"><span>Use the enquiry form</span></a>
+            </div>
+            <ContactForm />
+          </div>
           <aside className="space-y-6 lg:col-span-4 lg:col-start-9" aria-label="Other ways to reach Opal">
             <div className="rounded-[2rem] bg-espresso p-8 text-ivory">
               <h2 className="eyebrow text-caramel-soft">Direct</h2>

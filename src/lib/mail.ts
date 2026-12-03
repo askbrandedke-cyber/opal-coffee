@@ -32,13 +32,13 @@ export function mailConfigured() {
   return Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL && process.env.CONTACT_FROM_EMAIL);
 }
 
-export async function sendMail({ subject, rows, message, replyTo }: { subject: string; rows: [string, string][]; message?: string; replyTo?: string }) {
+export async function sendMail({ subject, rows, message, replyTo, attachments }: { subject: string; rows: [string, string][]; message?: string; replyTo?: string; attachments?: { filename: string; content: string }[] }) {
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n") + (message ? `\n\n${message}` : "");
   const html =
     `<table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">${rows
       .map(([k, v]) => `<tr><td style="color:#4b6155"><strong>${esc(k)}</strong></td><td>${esc(v)}</td></tr>`)
       .join("")}</table>` + (message ? `<p style="font-family:sans-serif;font-size:14px">${esc(message).replace(/\n/g, "<br>")}</p>` : "");
-  const res = await fetch("https://api.resend.com/emails", {
+  const res = await fetch(process.env.RESEND_API_URL || "https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -48,6 +48,7 @@ export async function sendMail({ subject, rows, message, replyTo }: { subject: s
       subject,
       text,
       html,
+      ...(attachments?.length ? { attachments } : {}),
     }),
   }).catch(() => null);
   return Boolean(res && res.ok);

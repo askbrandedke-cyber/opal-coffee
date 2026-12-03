@@ -33,7 +33,7 @@ export function MapFacade({ className = "" }: { className?: string }) {
             </g>
             <path d="M-10 210 C 90 180, 160 170, 230 140 S 360 90, 420 70" stroke="#f7941d" strokeWidth="9" fill="none" strokeLinecap="round" />
             <path d="M-10 210 C 90 180, 160 170, 230 140 S 360 90, 420 70" stroke="#d9ead9" strokeWidth="1.5" fill="none" strokeDasharray="6 8" />
-            <text x="300" y="70" fill="#ffbf6e" fontSize="10" letterSpacing="2" transform="rotate(-18 300 70)">NGONG TOWN</text>
+            <text x="300" y="70" fill="#ffbf6e" fontSize="10" letterSpacing="2" transform="rotate(-18 300 70)">NGONG ROAD</text>
           </svg>
           <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-caramel text-obsidian shadow-[0_0_0_12px_rgb(185_134_85/0.25),0_0_0_28px_rgb(185_134_85/0.1)] transition-transform duration-500 group-hover:scale-110">
             <OpalMark glow={false} className="h-9 w-auto" style={{ ["--mark-bg" as string]: "#f7941d" }} />
